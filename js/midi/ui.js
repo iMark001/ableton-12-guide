@@ -77,7 +77,7 @@ function piano({ from = 48, to = 83, marks = {}, labels = true, cls = '' } = {})
 
 /* ---------- пиано-ролл в стиле Ableton ---------- */
 /* notes: [{ pitch, start, dur (в шестнадцатых), cls }] */
-function pianoRoll({ notes = [], low, high, steps = 16, scale = null, rootPc = null, rowH = 13, stepW = 14, title = '', fold = false } = {}) {
+function pianoRoll({ notes = [], low, high, steps = 16, scale = null, rootPc = null, rowH = 13, stepW = 14, title = '', fold = false, names = false } = {}) {
   const pitches = notes.map(n => n.pitch);
   const lo = low ?? Math.min(...pitches, 60) - 2, hi = high ?? Math.max(...pitches, 64) + 2;
   const inScale = scale ? new Set(scale) : null;
@@ -100,7 +100,10 @@ function pianoRoll({ notes = [], low, high, steps = 16, scale = null, rootPc = n
   }
   const nn = notes.filter(n => rowOf.has(n.pitch)).map((n, i) => {
     const y = rowOf.get(n.pitch) * rowH + 1, x = KW + n.start * stepW + 1;
-    return `<rect class="nt ${esc(n.cls || '')}" x="${x}" y="${y}" width="${Math.max(3, n.dur * stepW - 2)}" height="${rowH - 2}" rx="2" style="animation-delay:${Math.min(i * 25, 900)}ms"><title>${M.midiName(n.pitch)}</title></rect>`;
+    const w = Math.max(3, n.dur * stepW - 2);
+    /* names: имя ноты прямо в клетке (как подпись в пиано-ролле Live), если клетка достаточно широкая */
+    const label = names && w >= 13 ? `<text class="nn" x="${x + 3}" y="${y + rowH - 4}">${esc(M.pretty(M.midiName(n.pitch)))}</text>` : '';
+    return `<rect class="nt ${esc(n.cls || '')}" x="${x}" y="${y}" width="${w}" height="${rowH - 2}" rx="2" style="animation-delay:${Math.min(i * 25, 900)}ms"><title>${M.midiName(n.pitch)}</title></rect>${label}`;
   }).join('');
   return `<div class="roll-wrap"><svg class="roll" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(title || 'Пиано-ролл')}">
     ${rows.join('')}${grid.join('')}${keys.join('')}${nn}<line class="ph" x1="${KW}" y1="0" x2="${KW}" y2="${H}"/></svg></div>`;

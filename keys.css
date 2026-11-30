@@ -1,0 +1,88 @@
+/* ── «Ноты и тональность»: клавиатура MiniLab 3, шапка тональности, вкладки-вопросы ── */
+:root{--k-rt:#ff8a1f;--k-fi:#ffc93c;--k-sc:#fff1c2;--k-scb:#9a8640;--k-sh:#34d399;--k-fo:#f87171;--k-pt:#a78bfa}
+
+/* клавиатура MiniLab 3 */
+.mlk{width:100%;max-width:640px;height:auto;display:block;margin:6px 0}
+.mlk .mk{cursor:pointer}
+.mlk .mk rect{transition:fill .25s,opacity .2s}
+.mlk .mk.w rect{fill:#e9e7f0;stroke:#0b0b10;stroke-width:1}
+.mlk .mk.b rect{fill:#1d1d25;stroke:#0b0b10}
+.mlk .mk:hover rect{opacity:.85}
+.mlk .kn{font:700 9px Manrope,sans-serif;text-anchor:middle;pointer-events:none}
+.mlk .kn.w{fill:#8a889c}.mlk .kn.b{fill:#8f8da3;font-size:7.5px}
+.mlk .kb{font:800 13px Manrope,sans-serif;text-anchor:middle;pointer-events:none;fill:#1a1405}
+.mlk .mk.rt rect{fill:var(--k-rt)}
+.mlk .mk.fi rect,.mlk .mk.sf rect{fill:var(--k-fi)}
+.mlk .mk.w.sc rect{fill:var(--k-sc)}.mlk .mk.b.sc rect{fill:var(--k-scb)}
+.mlk .mk.sh rect{fill:var(--k-sh)}
+.mlk .mk.fo rect{fill:var(--k-fo)}
+.mlk .mk.pt rect{fill:var(--k-pt)}
+.mlk .mk.w.mi rect{fill:#cfcdd8;stroke-dasharray:4 3}.mlk .mk.b.mi rect{fill:#4a4858}
+.mlk .mk.rt .kn,.mlk .mk.fi .kn,.mlk .mk.sf .kn,.mlk .mk.sc .kn,.mlk .mk.sh .kn,.mlk .mk.fo .kn,.mlk .mk.pt .kn{fill:#1a1405}
+.mlk .mk.b.sc .kn,.mlk .mk.b.mi .kn{fill:#f3f1ff}
+.mlk-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin:4px 0 2px}
+.mlk-legend span{display:inline-flex;align-items:center;gap:6px}
+.mlk-legend .sw{width:14px;height:14px;border-radius:4px;background:#e9e7f0;border:1px solid rgba(255,255,255,.15)}
+.mlk-legend .sw.rt{background:var(--k-rt)}.mlk-legend .sw.fi,.mlk-legend .sw.sf{background:var(--k-fi)}
+.mlk-legend .sw.sc{background:var(--k-sc)}.mlk-legend .sw.sh{background:var(--k-sh)}
+.mlk-legend .sw.fo{background:var(--k-fo)}.mlk-legend .sw.pt{background:var(--k-pt)}
+.mlk-legend .sw.mi{background:#cfcdd8;border-style:dashed}
+
+/* шапка тональности */
+.keybar{border:1px solid var(--line);border-radius:var(--r);background:rgba(255,255,255,.03);padding:18px 20px;margin:6px 0 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px 26px}
+.kb-head{display:grid;gap:14px}
+.kb-title h2{font-size:clamp(24px,3vw,36px);margin:6px 0 6px}
+.kb-title p{color:#c9c7d6;font-size:14px;margin-top:2px}
+.kb-pick{display:grid;gap:8px}
+.kb-more summary{cursor:pointer;color:var(--mut);font-size:13px;margin:2px 0 6px}
+.kb-oct{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:#c9c7d6}
+.kb-note{font-size:12px;color:var(--dim);margin-top:6px}
+.tabs-sep{flex:none;align-self:center;color:var(--dim);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:0 4px 0 14px;border-left:1px solid var(--line);margin-left:6px}
+
+/* общие куски вкладок */
+.lead{font-size:16px;color:#d6d4e2;margin-bottom:14px;max-width:760px}
+.row-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn.ghost{background:transparent}
+.pp-steps{list-style:none;counter-reset:st;display:grid;gap:8px;margin:12px 0}
+.pp-steps li{counter-increment:st;display:grid;gap:2px;padding:10px 12px 10px 44px;border-radius:12px;background:rgba(255,255,255,.035);position:relative}
+.pp-steps li::before{content:counter(st);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#14110a;font-weight:800;font-size:12px;display:grid;place-items:center}
+.pp-steps li span{color:var(--mut);font-size:13px}
+
+/* «Что жать» */
+.pp-parts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.pp-part{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.035);font-weight:700;font-size:14px;transition:.25s}
+.pp-part:hover{border-color:rgba(255,255,255,.25)}
+.pp-part.on{background:var(--acc);color:#14110a;border-color:transparent}
+.pp-card{border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;background:rgba(255,255,255,.025)}
+.pp-card h3{display:flex;gap:10px;align-items:center;font-size:20px;margin-bottom:8px}
+.pp-rule{display:grid;gap:4px;margin:0 0 6px 18px;font-size:16px}
+.pp-keys{margin:12px 0}
+.pp-oct{font-size:14px;color:#c9c7d6}
+.pp-genre{margin:16px 0 8px;align-items:center}
+.pp-ex{border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
+.pp-ex-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.pp-ex-head h4{font-size:16px}
+.pp-ex p{font-size:14px;color:#c9c7d6;margin:4px 0 8px}
+.roll .nn{font:700 8px Manrope,sans-serif;fill:#1b1b22;pointer-events:none}
+
+/* «Луп из пака» */
+.lp-picks{display:grid;gap:12px;margin-bottom:16px}
+.lp-q{display:grid;gap:6px}
+.lp-verdict{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;border-radius:var(--r);border:1px solid var(--line);background:rgba(255,255,255,.04);margin-bottom:8px}
+.lp-verdict .big{font-size:38px;line-height:1}
+.lp-verdict h3{font-size:22px;margin-bottom:4px}
+.lp-verdict.v-ok{border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.08)}
+.lp-verdict.v-shift,.lp-verdict.v-tune{border-color:rgba(255,201,60,.5);background:rgba(255,201,60,.07)}
+.lp-verdict.v-listen{border-color:rgba(34,211,238,.45);background:rgba(34,211,238,.06)}
+.lp-verdict.v-avoid{border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.07)}
+.lp-keys{margin:14px 0}
+.lp-keys h4,.lp-how h4{font-size:15px;margin-bottom:4px}
+.lp-more{margin-top:16px;color:#c9c7d6;font-size:14px}
+.lp-more summary{cursor:pointer;color:var(--mut)}
+.lp-more ul{margin:8px 0 0 18px;display:grid;gap:6px}
+
+@media (max-width:820px){
+  .keybar{grid-template-columns:1fr;padding:14px}
+  .pp-card{padding:14px}
+  .lp-verdict .big{font-size:30px}
+}

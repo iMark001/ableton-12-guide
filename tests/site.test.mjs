@@ -1,0 +1,62 @@
+/* Общие проверки сайта: размер файлов, подключённые скрипты, одно меню на всех страницах */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
+import { join, extname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const MAX_LINES = 800;
+/* Меню сайта: подписи по порядку (одинаковые на всех страницах) */
+const MENU = ['Устройства', 'MIDI и ноты', 'MiniLab 3', 'Автоматизация', 'Туториалы'];
+
+function walk(dir, exts, out = []) {
+  for (const name of readdirSync(join(ROOT, dir))) {
+    const rel = join(dir, name);
+    if (statSync(join(ROOT, rel)).isDirectory()) walk(rel, exts, out);
+    else if (exts.includes(extname(name))) out.push(rel);
+  }
+  return out;
+}
+const pages = readdirSync(ROOT).filter(f => f.endsWith('.html'));
+const read = f => readFileSync(join(ROOT, f), 'utf8');
+function menuOf(html) {
+  const head = /<header class="top">[\s\S]*?<nav>([\s\S]*?)<\/nav>/.exec(html);
+  if (!head) return null;
+  return [...head[1].matchAll(/<a[^>]*href="([^"]*)"[^>]*>([^<]*)<\/a>/g)].map(m => ({ href: m[1], label: m[2].trim() }));
+}
+
+test(`исходники сайта не длиннее ${MAX_LINES} строк`, () => {
+  const files = [...walk('js', ['.js']), ...walk('data', ['.js']), ...readdirSync(ROOT).filter(f => /\.(css|html)$/.test(f))];
+  const long = files.filter(f => read(f).split('\n').length > MAX_LINES);
+  assert.deepEqual(long, []);
+});
+
+test('все подключённые скрипты и стили существуют', () => {
+  const missing = [];
+  for (const p of pages) {
+    for (const m of read(p).matchAll(/<(?:script[^>]*src|link[^>]*href)="([^"#?]+)"/g)) {
+      if (/^(https?|data):/.test(m[1])) continue;
+      if (!existsSync(join(ROOT, m[1]))) missing.push(`${p} → ${m[1]}`);
+    }
+  }
+  assert.deepEqual(missing, []);
+});
+
+test('меню одинаковое на всех страницах', () => {
+  for (const p of pages) {
+    const menu = menuOf(read(p));
+    assert.ok(menu, `${p}: нет меню`);
+    assert.deepEqual(menu.map(a => a.label), MENU, p);
+  }
+});
+
+test('тестовые страницы ведут только на тестовые, живые — только на живые', () => {
+  for (const p of pages) {
+    const isTest = p.startsWith('test_');
+    for (const { href } of menuOf(read(p))) {
+      if (href === '#') continue;
+      assert.equal(href.startsWith('test_'), isTest, `${p} → ${href}`);
+    }
+  }
+});
