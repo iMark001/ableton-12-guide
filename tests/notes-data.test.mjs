@@ -103,11 +103,11 @@ test('подписи примеров без названий нот: после
   for (const e of NOTES_LIB) assert.ok(!/(^|[^A-Za-z])[A-G][♯#♭b]?(\d|[^A-Za-z]|$)/.test(e.why + ' ' + e.name), `${e.id}: ${e.why}`);
 });
 
-test('уроки аккордов: 6 уроков, у каждого 1–2 строки текста, задание и ответ, без HTML', () => {
+test('уроки аккордов: 7 уроков, у каждого 1–2 строки текста, задание и ответ, без HTML', () => {
   const c = vm.createContext({});
   vm.runInContext(read('data/chord-lessons.js'), c);
   const L = json(vm.runInContext('CHORD_LESSONS', c));
-  assert.deepEqual(L.map(l => l.id), ['rows', 'triad', 'names', 'voicing', 'add', 'bass']);
+  assert.deepEqual(L.map(l => l.id), ['rows', 'triad', 'names', 'voicing', 'add', 'bass', 'keys']);
   for (const l of L) {
     assert.ok(l.text.length >= 1 && l.text.length <= 2 && l.task && l.done && l.title.length <= 40, l.id);
     for (const s of allStrings(l)) assert.ok(!/[<>]/.test(s), `${l.id}: HTML`);

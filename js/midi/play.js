@@ -1,4 +1,4 @@
-/* «Жму клавиши» (шаг 3): партия → ответ одной строкой → сетка как в Live со Scale и Fold
+/* «Жму клавиши» (шаг 3): партия → ответ одной строкой → сетка как в Live со Scale и Fold to Scale
    (строки = только ноты тональности, ★ = главная; подход Ableton Learning Music): пример под жанр,
    клик по клетке ставит/убирает ноту, звук и .mid. Под «Подробнее»: правила и те же ноты на MiniLab. */
 (function () {
@@ -32,7 +32,7 @@ function examplesFor(part) {
   const all = NOTES_LIB.filter(e => e.part === part);
   return [...all.filter(e => e.styles.includes(st.genre)), ...all.filter(e => !e.styles.includes(st.genre))];
 }
-/* пример партии в тональности пользователя: только основной голос и только ноты тональности (как после Fold) */
+/* пример партии в тональности пользователя: только основной голос и только ноты тональности (как после Fold to Scale) */
 function example(key) {
   if (st.part === 'kick') {
     const root = K.subNote(key.root).midi;
@@ -84,7 +84,7 @@ function render() {
     <div class="pp-parts">${SHOWN.map(id => { const p = partOf(id); return `<button class="pp-part ${id === st.part ? 'on' : ''}" data-part="${id}"><span>${p.icon}</span>${U.esc(p.name)}</button>`; }).join('')}</div>
     ${B().answer({
       say: B().fill(part.say, ctx),
-      sub: `В Live: Scale → Root Note <b>${U.esc(gn.root)}</b>, Scale <b>${U.esc(gn.scale)}</b>, затем <b>Fold</b> (клавиша F) — в пиано-ролле останутся только эти строки. ★ — главная нота трека (${U.esc(n.root)}).`,
+      sub: `В Live: Scale → Root Note <b>${U.esc(gn.root)}</b>, Scale <b>${U.esc(gn.scale)}</b>, затем кнопка <b>Scale</b> в заголовке пиано-ролла (клавиша <b>G</b>) — останутся только эти строки. ★ — главная нота трека (${U.esc(n.root)}).`,
       keys: `${G.grid({ key: gk, home: key.root, notes: cur.notes, steps: cur.steps, lo, hi, cellW })}
         <p class="muted small">Нажми на клетку — поставишь или уберёшь ноту. Нажми на название строки — услышишь ноту.</p>`,
       btns: `<button class="btn sm pri" data-act="play">▶ Слушать</button><button class="btn sm ghost" data-act="stop">■</button>

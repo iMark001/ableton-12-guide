@@ -25,9 +25,12 @@ function rangeFor(key, notes, reg) {
 }
 /* key — какие строки показать (Scale в Live), home — главная нота трека (★), по умолчанию key.root */
 /* degrees: номер строки 1–7 от главной ноты (по нему видно аккорд «через одну»: 1, 3, 5) */
-function grid({ key, home = key.root, notes, steps, lo, hi, cellW = 26, rowH = 22, degrees = false }) {
+/* hint: MIDI-ноты строк, которые надо нажать (строка мигает) */
+/* allRows: все 12 строк (как в Live без Fold), строки тональности светлее, ноты вне тональности — красные */
+function grid({ key, home = key.root, notes, steps, lo, hi, cellW = 26, rowH = 22, degrees = false, hint = [], allRows = false }) {
   const LABEL_W = degrees ? 64 : BASE_LABEL_W;
-  const rows = rowsFor(key, lo, hi), root = M.mod12(home), scale = M.scalePcs(key.root, key.scale);
+  const scale = M.scalePcs(key.root, key.scale), root = M.mod12(home);
+  const rows = allRows ? Array.from({ length: hi - lo + 1 }, (_, i) => hi - i) : rowsFor(key, lo, hi);
   /* подписи как в Live со Scale: ноты тональности с её знаками (B♭, а не A♯) */
   const sp = M.spellScale(key.root, key.scale), spelled = new Map(sp.pcs.map((pc, i) => [pc, sp.notes[i]]));
   const label = m => M.pretty(M.midiName(m, spelled.get(M.mod12(m))));
@@ -35,9 +38,9 @@ function grid({ key, home = key.root, notes, steps, lo, hi, cellW = 26, rowH = 2
   const rowIdx = new Map(rows.map((m, i) => [m, i]));
   const out = [];
   rows.forEach((m, i) => {
-    const y = i * rowH, home = M.mod12(m) === root;
-    out.push(`<rect class="g-row ${home ? 'home' : ''}" x="${LABEL_W}" y="${y}" width="${steps * cellW}" height="${rowH}"/>`);
-    out.push(`<rect class="g-key ${home ? 'home' : ''}" x="0" y="${y}" width="${LABEL_W - 3}" height="${rowH - 1}" rx="3" data-m="${m}"/>`);
+    const y = i * rowH, home = M.mod12(m) === root, oc = allRows && !scale.includes(M.mod12(m)) ? 'out' : '';
+    out.push(`<rect class="g-row ${oc} ${home ? 'home' : ''} ${hint.includes(m) ? 'hint' : ''}" x="${LABEL_W}" y="${y}" width="${steps * cellW}" height="${rowH}"/>`);
+    out.push(`<rect class="g-key ${oc} ${home ? 'home' : ''}" x="0" y="${y}" width="${LABEL_W - 3}" height="${rowH - 1}" rx="3" data-m="${m}"/>`);
     const deg = degrees ? `${scale.indexOf(M.mod12(m)) + 1} · ` : '';
     out.push(`<text class="g-lab" x="${LABEL_W / 2 - 1}" y="${y + rowH / 2 + 4}">${deg}${home ? '★ ' : ''}${esc(label(m))}</text>`);
     for (let s = 0; s < steps; s++) out.push(`<rect class="g-cell" x="${LABEL_W + s * cellW}" y="${y}" width="${cellW}" height="${rowH}" data-cell="${m},${s}"/>`);
@@ -49,7 +52,8 @@ function grid({ key, home = key.root, notes, steps, lo, hi, cellW = 26, rowH = 2
   for (const [m, start, len, flags = ''] of notes) {
     if (!rowIdx.has(m) || start >= steps) continue;
     const y = rowIdx.get(m) * rowH, x = LABEL_W + start * cellW, w = Math.max(6, Math.min(len, steps - start) * cellW - 2);
-    out.push(`<rect class="g-note ${M.mod12(m) === root ? 'home' : ''} ${flags.includes('g') ? 'ghost' : ''}" x="${x + 1}" y="${y + 2}" width="${w}" height="${rowH - 4}" rx="4"/>`);
+    const bad = allRows && !scale.includes(M.mod12(m)) ? 'bad' : '';
+    out.push(`<rect class="g-note ${bad} ${M.mod12(m) === root ? 'home' : ''} ${flags.includes('g') ? 'ghost' : ''}" x="${x + 1}" y="${y + 2}" width="${w}" height="${rowH - 4}" rx="4"/>`);
     if (w >= 18) out.push(`<text class="g-nn" x="${x + 5}" y="${y + rowH / 2 + 4}">${esc(label(m))}</text>`);
   }
   out.push(`<line class="g-ph" data-x0="${LABEL_W}" x1="${LABEL_W}" y1="0" x2="${LABEL_W}" y2="${H}"/>`);
