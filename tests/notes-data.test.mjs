@@ -115,3 +115,22 @@ test('обучалка: главы и уроки на месте, у каждо�
     for (const s of allStrings(l)) { assert.ok(!/[<>]/.test(s), `${l.id}: HTML`); for (const re of BANNED) assert.ok(!re.test(s), `${l.id}: ${re}`); }
   }
 });
+
+test('ноты по жанрам: жанры, поля, ноты разбираются и не выходят за такты, без HTML', () => {
+  const c = vm.createContext({});
+  vm.runInContext(read('data/notes-lib.js'), c);
+  vm.runInContext(read('data/note-examples.js'), c);
+  const { NOTE_GENRES, NOTE_EXAMPLES, NOTES_LIB: LIB } = json(vm.runInContext('({ NOTE_GENRES, NOTE_EXAMPLES, NOTES_LIB })', c));
+  const ids = new Set();
+  for (const e of NOTE_EXAMPLES) {
+    assert.ok(!ids.has(e.id), e.id); ids.add(e.id);
+    assert.ok(NOTE_GENRES.some(g => g.id === e.genre), `${e.id}: жанр`);
+    assert.ok(M.SCALES[e.key.scale], `${e.id}: лад`);
+    assert.ok(e.title && e.load && e.why.length >= 30 && e.variation.length >= 15, `${e.id}: тексты`);
+    const seq = e.seq || (LIB.find(n => n.id === e.from) || {}).seq;
+    assert.ok(seq, `${e.id}: нет нот`);
+    for (const [m, s, l] of K.parseNotes(seq)) assert.ok(m >= 12 && m <= 108 && s + l <= e.bars * 16 + 0.01, `${e.id}: нота ${m}@${s}`);
+    for (const s of allStrings(e)) { assert.ok(!/[<>]/.test(s), `${e.id}: HTML`); for (const re of BANNED) assert.ok(!re.test(s), `${e.id}: ${re}`); }
+  }
+  for (const g of NOTE_GENRES) assert.ok(NOTE_EXAMPLES.filter(e => e.genre === g.id).length >= 5, g.id);
+});
