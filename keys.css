@@ -63,3 +63,20 @@
   .ans{padding:12px 14px}
   .tabs.big button{padding:12px 14px;font-size:14px}
 }
+
+/* сетка «как в Live со Scale и Fold» */
+.g-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#1b1b22;margin:12px 0 6px}
+.sgrid{display:block;max-width:none}
+.sgrid .g-row{fill:#2b2b33}.sgrid .g-row.home{fill:#4a4130}
+.sgrid .g-key{fill:#ffe9a8;cursor:pointer}.sgrid .g-key.home{fill:var(--k-on)}
+.sgrid .g-lab{font:800 10px Manrope,sans-serif;fill:#1a1405;text-anchor:middle;pointer-events:none}
+.sgrid .g-cell{fill:transparent;cursor:pointer}
+.sgrid .g-cell:hover{fill:rgba(255,201,60,.18)}
+.sgrid .g-step{stroke:rgba(0,0,0,.35);stroke-width:.6}
+.sgrid .g-beat{stroke:rgba(0,0,0,.7);stroke-width:1.2}
+.sgrid .g-bar{stroke:rgba(255,255,255,.3);stroke-width:1.5}
+.sgrid .g-note{fill:#ff9f5a;stroke:#3a1d08;stroke-width:.8;pointer-events:none}
+.sgrid .g-note.home{fill:var(--k-on)}
+.sgrid .g-note.ghost{opacity:.55}
+.sgrid .g-nn{font:700 9px Manrope,sans-serif;fill:#1b1b22;pointer-events:none}
+.sgrid .g-ph{stroke:#fff;stroke-width:2;opacity:0}.sgrid .g-ph.on{opacity:.9}
