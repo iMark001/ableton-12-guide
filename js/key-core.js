@@ -192,6 +192,33 @@ function fitExample(ex, key, part) {
   return { notes, shift: plan.shift, key, foreign };
 }
 
+/* ---------- аккорды для уроков: фигура «через одну строку» ---------- */
+/* deg 0–6 — от какой строки тональности; size 3 — аккорд из 3 нот, 4 — с 4-й нотой (септаккорд) */
+function degreeChord(key, deg, size = 3) {
+  const c = M.diatonicChords(key.root, key.scale, size)[deg];
+  return { name: c.name, notes: c.notes, pcs: c.pcs, rootPc: c.rootPc };
+}
+/* нижняя нота аккордов в уроках — главная нота не ниже C2 (MIDI 48), как советуют для аккордов */
+const chordBase = key => 48 + mod12(key.root);
+/* ноты аккорда вверх от base: первая — его нижняя строка */
+function voiceUp(pcs, base) {
+  const out = [];
+  let m = base;
+  for (const pc of pcs) {
+    while (mod12(m) !== mod12(pc)) m += 1;
+    out.push(m);
+    m += 1;
+  }
+  return out;
+}
+/* что поставлено против того, что нужно: лишние и недостающие ноты (по названиям, без октав) */
+function checkChord(midis, targetPcs) {
+  const have = new Set(midis.map(mod12)), want = new Set(targetPcs.map(mod12));
+  const extra = sortNum([...have].filter(pc => !want.has(pc)));
+  const missing = sortNum([...want].filter(pc => !have.has(pc)));
+  return { ok: midis.length > 0 && !extra.length && !missing.length, extra, missing };
+}
+
 /* ---------- ноты → .mid ---------- */
 function notesToMidi(notes, { bpm = 120, name = 'Ableton guide' } = {}) {
   return M.writeMidi({
@@ -206,6 +233,6 @@ function notesToMidi(notes, { bpm = 120, name = 'Ableton guide' } = {}) {
 return {
   REG, VEL, hz, beatHz, subNote, family, keyNotes, foreignNotes, shiftQuality, partFit,
   safePentatonic, partKeys, keyChangeTargets, mixFit, minilabWindow, minilabOctFor,
-  noteMidi, parseNotes, fitExample, notesToMidi,
+  noteMidi, parseNotes, fitExample, notesToMidi, degreeChord, chordBase, voiceUp, checkChord,
 };
 });

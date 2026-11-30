@@ -5,7 +5,7 @@
 'use strict';
 const M = window.MusicCore;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const LABEL_W = 46, MIN_ROWS = 8, MAX_ROWS = 16;
+const BASE_LABEL_W = 46, MIN_ROWS = 8, MAX_ROWS = 16;
 
 /* строки сетки: ноты тональности между lo и hi (сверху вниз, как в Live) */
 function rowsFor(key, lo, hi) {
@@ -24,8 +24,13 @@ function rangeFor(key, notes, reg) {
   return { lo, hi };
 }
 /* key — какие строки показать (Scale в Live), home — главная нота трека (★), по умолчанию key.root */
-function grid({ key, home = key.root, notes, steps, lo, hi, cellW = 26, rowH = 22 }) {
-  const rows = rowsFor(key, lo, hi), root = M.mod12(home);
+/* degrees: номер строки 1–7 от главной ноты (по нему видно аккорд «через одну»: 1, 3, 5) */
+function grid({ key, home = key.root, notes, steps, lo, hi, cellW = 26, rowH = 22, degrees = false }) {
+  const LABEL_W = degrees ? 64 : BASE_LABEL_W;
+  const rows = rowsFor(key, lo, hi), root = M.mod12(home), scale = M.scalePcs(key.root, key.scale);
+  /* подписи как в Live со Scale: ноты тональности с её знаками (B♭, а не A♯) */
+  const sp = M.spellScale(key.root, key.scale), spelled = new Map(sp.pcs.map((pc, i) => [pc, sp.notes[i]]));
+  const label = m => M.pretty(M.midiName(m, spelled.get(M.mod12(m))));
   const W = LABEL_W + steps * cellW, H = rows.length * rowH;
   const rowIdx = new Map(rows.map((m, i) => [m, i]));
   const out = [];
@@ -33,7 +38,8 @@ function grid({ key, home = key.root, notes, steps, lo, hi, cellW = 26, rowH = 2
     const y = i * rowH, home = M.mod12(m) === root;
     out.push(`<rect class="g-row ${home ? 'home' : ''}" x="${LABEL_W}" y="${y}" width="${steps * cellW}" height="${rowH}"/>`);
     out.push(`<rect class="g-key ${home ? 'home' : ''}" x="0" y="${y}" width="${LABEL_W - 3}" height="${rowH - 1}" rx="3" data-m="${m}"/>`);
-    out.push(`<text class="g-lab" x="${LABEL_W / 2 - 1}" y="${y + rowH / 2 + 4}">${home ? '★ ' : ''}${esc(M.pretty(M.midiName(m)))}</text>`);
+    const deg = degrees ? `${scale.indexOf(M.mod12(m)) + 1} · ` : '';
+    out.push(`<text class="g-lab" x="${LABEL_W / 2 - 1}" y="${y + rowH / 2 + 4}">${deg}${home ? '★ ' : ''}${esc(label(m))}</text>`);
     for (let s = 0; s < steps; s++) out.push(`<rect class="g-cell" x="${LABEL_W + s * cellW}" y="${y}" width="${cellW}" height="${rowH}" data-cell="${m},${s}"/>`);
   });
   for (let s = 0; s <= steps; s++) {
@@ -44,9 +50,9 @@ function grid({ key, home = key.root, notes, steps, lo, hi, cellW = 26, rowH = 2
     if (!rowIdx.has(m) || start >= steps) continue;
     const y = rowIdx.get(m) * rowH, x = LABEL_W + start * cellW, w = Math.max(6, Math.min(len, steps - start) * cellW - 2);
     out.push(`<rect class="g-note ${M.mod12(m) === root ? 'home' : ''} ${flags.includes('g') ? 'ghost' : ''}" x="${x + 1}" y="${y + 2}" width="${w}" height="${rowH - 4}" rx="4"/>`);
-    if (w >= 18) out.push(`<text class="g-nn" x="${x + 5}" y="${y + rowH / 2 + 4}">${esc(M.pretty(M.midiName(m)))}</text>`);
+    if (w >= 18) out.push(`<text class="g-nn" x="${x + 5}" y="${y + rowH / 2 + 4}">${esc(label(m))}</text>`);
   }
-  out.push(`<line class="g-ph" x1="${LABEL_W}" y1="0" x2="${LABEL_W}" y2="${H}"/>`);
+  out.push(`<line class="g-ph" data-x0="${LABEL_W}" x1="${LABEL_W}" y1="0" x2="${LABEL_W}" y2="${H}"/>`);
   return `<div class="g-wrap"><svg class="sgrid" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Сетка нот тональности">${out.join('')}</svg></div>`;
 }
 /* поставить или убрать ноту в клетке (новая нота — длиной len шестнадцатых) */
@@ -58,7 +64,7 @@ function toggle(notes, m, s, len = 1) {
 function playhead(host, steps, sec) {
   const svg = host && host.querySelector('svg.sgrid'), line = svg && svg.querySelector('.g-ph');
   if (!line) return;
-  const W = svg.viewBox.baseVal.width, t0 = performance.now(), dur = steps * sec * 1000;
+  const LABEL_W = Number(line.dataset.x0), W = svg.viewBox.baseVal.width, t0 = performance.now(), dur = steps * sec * 1000;
   line.classList.add('on');
   (function frame(now) {
     const k = Math.min(1, (now - t0) / dur), x = LABEL_W + k * (W - LABEL_W);

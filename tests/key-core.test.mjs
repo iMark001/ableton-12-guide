@@ -205,3 +205,28 @@ test('notesToMidi: .mid туда и обратно через parseMidi', () => 
   assert.deepEqual(back.notes.map(n => n.pitch), [45, 48, 52]); /* A1 = 45, как в Ableton */
   assert.ok(back.notes[0].vel > back.notes[1].vel);
 });
+
+/* ---------- уроки аккордов ---------- */
+const G_MINOR = { root: 7, scale: 'minor' };
+test('degreeChord: в G Minor от строки 1 — Gm (G, B♭, D), от строки 4 — Cm, с 4-й нотой — Gm7', () => {
+  const gm = K.degreeChord(G_MINOR, 0);
+  assert.equal(gm.name, 'Gm');
+  assert.deepEqual(gm.notes, ['G', 'Bb', 'D']);
+  assert.equal(K.degreeChord(G_MINOR, 3).name, 'Cm');
+  assert.equal(K.degreeChord(G_MINOR, 0, 4).name, 'Gm7');
+  assert.equal(K.degreeChord(G_MINOR, 5).name, 'Eb');
+});
+test('chordBase и voiceUp: Gm от G2 вверх — G2, B♭2, D3', () => {
+  assert.equal(K.chordBase(G_MINOR), 55);
+  assert.deepEqual(K.voiceUp(K.degreeChord(G_MINOR, 0).pcs, 55), [55, 58, 62]);
+});
+test('checkChord: любой порядок и октава — тот же аккорд; лишние и недостающие ноты видны', () => {
+  const gm = K.degreeChord(G_MINOR, 0).pcs;
+  assert.equal(K.checkChord([58, 62, 67], gm).ok, true);      /* B♭2 D3 G3 — другой вид, тот же Gm */
+  assert.equal(K.checkChord([43, 62, 70], gm).ok, true);      /* G1 D3 B♭3 */
+  const r = K.checkChord([55, 58, 61], gm);                   /* G B♭ C♯ */
+  assert.equal(r.ok, false);
+  assert.deepEqual(r.extra, [1]);
+  assert.deepEqual(r.missing, [2]);
+  assert.equal(K.checkChord([], gm).ok, false);
+});

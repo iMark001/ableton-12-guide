@@ -32,7 +32,8 @@ function twoColor({ from, pcs = [], bad = [], star, badges = {} }) {
     const badge = pc === star ? '★' : badges[pc] || '';
     if (cls || badge) marks[m] = { cls, badge };
   }
-  return D.minilab({ from, marks });
+  const sp = M.spellScale(U.state.key.root, U.state.key.scale);
+  return D.minilab({ from, marks, spell: Object.fromEntries(sp.pcs.map((pc, i) => [pc, sp.notes[i]])) });
 }
 /* Карточка ответа шага 3: иконка, крупная строка, одна строка «как», «подробнее» */
 function answer({ icon = '', say, sub = '', keys = '', btns = '', more = '' }) {

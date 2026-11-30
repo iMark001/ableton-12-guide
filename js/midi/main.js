@@ -11,7 +11,7 @@ const MAIN = listOf('order').length ? listOf('order') : DEFAULT, TOOLS = listOf(
 const ORDER = [...MAIN, ...TOOLS];
 /* старые адреса вкладок, если вкладки на странице больше нет */
 const ALIAS = { compat: 'loop', melody: 'play' };
-const ICON = { clock: '🕛', chords: '🎹', detect: '🔎', compat: '🧩', melody: '🎵', play: '👆', loop: '📦', change: '🔀', two: '🎧' };
+const ICON = { clock: '🕛', chords: '🎹', detect: '🔎', compat: '🧩', melody: '🎵', learn: '🎓', play: '👆', loop: '📦', change: '🔀', two: '🎧' };
 let cur = null, io = null;
 
 function observe(root) {

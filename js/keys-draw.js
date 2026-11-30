@@ -9,25 +9,26 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const IS_BLACK = [0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0];
 const KEYS = 25, WW = 30, WH = 124, BW = 19, BH = 76;
 
-function keyLabel(midi, x, y, cls) {
-  return `<text class="kn ${cls}" x="${x}" y="${y}">${esc(M.pretty(M.midiName(midi)))}</text>`;
+/* spell: { pc: 'Bb' } — как подписывать ноты тональности (как в Live со Scale), остальные — с диезом */
+function keyLabel(midi, x, y, cls, spell) {
+  return `<text class="kn ${cls}" x="${x}" y="${y}">${esc(M.pretty(M.midiName(midi, spell && spell[M.mod12(midi)])))}</text>`;
 }
 function badge(mk, x, y) {
   return mk && mk.badge ? `<text class="kb" x="${x}" y="${y}">${esc(mk.badge)}</text>` : '';
 }
-function minilab({ from = 48, marks = {}, cls = '', label = 'Клавиатура MiniLab 3' } = {}) {
+function minilab({ from = 48, marks = {}, cls = '', label = 'Клавиатура MiniLab 3', spell = null } = {}) {
   const whites = [], blacks = [];
   let x = 0;
   for (let m = from; m < from + KEYS; m++) {
     const mk = marks[m], kc = mk ? mk.cls : '';
     if (!IS_BLACK[M.mod12(m)]) {
       whites.push(`<g class="mk w ${esc(kc)}" data-m="${m}"><rect x="${x}" y="0" width="${WW - 2}" height="${WH}" rx="5"/>
-        ${badge(mk, x + WW / 2 - 1, WH - 30)}${keyLabel(m, x + WW / 2 - 1, WH - 10, 'w')}</g>`);
+        ${badge(mk, x + WW / 2 - 1, WH - 30)}${keyLabel(m, x + WW / 2 - 1, WH - 10, 'w', spell)}</g>`);
       x += WW;
     } else {
       const bx = x - BW / 2 - 1;
       blacks.push(`<g class="mk b ${esc(kc)}" data-m="${m}"><rect x="${bx}" y="0" width="${BW}" height="${BH}" rx="3"/>
-        ${badge(mk, bx + BW / 2, BH - 24)}${keyLabel(m, bx + BW / 2, BH - 8, 'b')}</g>`);
+        ${badge(mk, bx + BW / 2, BH - 24)}${keyLabel(m, bx + BW / 2, BH - 8, 'b', spell)}</g>`);
     }
   }
   return `<svg class="mlk ${esc(cls)}" viewBox="-1 -1 ${x + 1} ${WH + 2}" role="img" aria-label="${esc(label)}">${whites.join('')}${blacks.join('')}</svg>`;
