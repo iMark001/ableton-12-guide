@@ -15,7 +15,7 @@ const HOW = [
   ['Длина и громкость', 'длину тяни за правый край ноты; громкость (акцент или тихая нота) — в полосе Velocity под нотами'],
   ['Или быстрее', 'нажми ⬇ .mid под примером и перетащи файл на MIDI-дорожку — ноты лягут на те же клетки'],
 ];
-const LEGEND = 'Ноты как в Live (C3 — середина клавиатуры) · 1 клетка = 1/16 · оранжевые — главная партия · синие — бас · фиолетовые — нота не из тональности · с обводкой — акцент (громко) · бледные — тихие · хвостик — слайд (на синте включи Glide).';
+const LEGEND = 'Ноты как в Live (C3 — середина клавиатуры) · 1 клетка = 1/16 · оранжевые — главная партия · синие — бас · зелёные — второй голос (маримба, струнные) · фиолетовые — нота не из тональности · с обводкой — акцент (громко) · бледные — тихие · хвостик — слайд (на синте включи Glide).';
 
 function notesOf(ex) {
   const seq = ex.seq || (NOTES_LIB.find(n => n.id === ex.from) || {}).seq || '';
@@ -38,11 +38,12 @@ function render() {
   el.innerHTML = `<section class="step nxs">
     <h2>Ноты по жанрам: басы, аккорды, мелодии</h2>
     <div class="chips">${NOTE_GENRES.map(g => `<button class="chip ${g.id === st.genre ? 'on' : ''}" data-genre="${g.id}">${U.esc(g.name)} <small>${U.esc(g.subs)}</small></button>`).join('')}
-      <span class="muted small">остальные жанры — после проверки</span></div>
+    </div>
     <details class="nx-how"><summary>Как ввести эти ноты в клип Live 12</summary>
       <ol class="pp-steps">${HOW.map(([h, t]) => `<li><b>${U.esc(h)}</b><span>${U.esc(t)}</span></li>`).join('')}</ol></details>
     <p class="nx-legend">${U.esc(LEGEND)}</p>
-    <h3 class="nx-genre">${U.esc(genre.name)} — ${list.length} примеров</h3>
+    <h3 class="nx-genre">${U.esc(genre.name)} — ${list.length} ${list.length < 5 ? 'примера' : 'примеров'}</h3>
+    ${genre.assembled ? `<p class="nx-legend">Отдельной страницы нот для этого жанра у источника нет — примеры собраны из близких жанров (${U.esc(genre.subs.replace(/^из /, ''))}) и подписаны.</p>` : ''}
     ${list.map(card).join('')}
   </section>`;
 }

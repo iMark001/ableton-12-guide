@@ -132,5 +132,6 @@ test('ноты по жанрам: жанры, поля, ноты разбира�
     for (const [m, s, l] of K.parseNotes(seq)) assert.ok(m >= 12 && m <= 108 && s + l <= e.bars * 16 + 0.01, `${e.id}: нота ${m}@${s}`);
     for (const s of allStrings(e)) { assert.ok(!/[<>]/.test(s), `${e.id}: HTML`); for (const re of BANNED) assert.ok(!re.test(s), `${e.id}: ${re}`); }
   }
-  for (const g of NOTE_GENRES) assert.ok(NOTE_EXAMPLES.filter(e => e.genre === g.id).length >= 5, g.id);
+  for (const g of NOTE_GENRES) assert.ok(NOTE_EXAMPLES.filter(e => e.genre === g.id).length >= 3, g.id);
+  assert.equal(NOTE_GENRES.length, 9);
 });
