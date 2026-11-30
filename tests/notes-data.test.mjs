@@ -103,13 +103,15 @@ test('подписи примеров без названий нот: после
   for (const e of NOTES_LIB) assert.ok(!/(^|[^A-Za-z])[A-G][♯#♭b]?(\d|[^A-Za-z]|$)/.test(e.why + ' ' + e.name), `${e.id}: ${e.why}`);
 });
 
-test('уроки аккордов: 7 уроков, у каждого 1–2 строки текста, задание и ответ, без HTML', () => {
+test('обучалка: главы и уроки на месте, у каждого урока текст, задание, ответ и строка про Live, без HTML', () => {
   const c = vm.createContext({});
-  vm.runInContext(read('data/chord-lessons.js'), c);
-  const L = json(vm.runInContext('CHORD_LESSONS', c));
-  assert.deepEqual(L.map(l => l.id), ['rows', 'triad', 'names', 'voicing', 'add', 'bass', 'keys']);
-  for (const l of L) {
-    assert.ok(l.text.length >= 1 && l.text.length <= 2 && l.task && l.done && l.title.length <= 40, l.id);
-    for (const s of allStrings(l)) assert.ok(!/[<>]/.test(s), `${l.id}: HTML`);
+  vm.runInContext(read('data/course.js'), c);
+  const { COURSE, COURSE_CHAPTERS } = json(vm.runInContext('({ COURSE, COURSE_CHAPTERS })', c));
+  const ids = COURSE.map(l => l.id);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.deepEqual([...new Set(COURSE.map(l => l.ch))], COURSE_CHAPTERS.map(ch => ch.id));
+  for (const l of COURSE) {
+    assert.ok(l.text.length >= 1 && l.text.length <= 2 && l.try && l.done && l.live && l.title.length <= 40, l.id);
+    for (const s of allStrings(l)) { assert.ok(!/[<>]/.test(s), `${l.id}: HTML`); for (const re of BANNED) assert.ok(!re.test(s), `${l.id}: ${re}`); }
   }
 });

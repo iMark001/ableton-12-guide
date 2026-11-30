@@ -11,7 +11,7 @@ const MAIN = listOf('order').length ? listOf('order') : DEFAULT, TOOLS = listOf(
 const ORDER = [...MAIN, ...TOOLS];
 /* старые адреса вкладок, если вкладки на странице больше нет */
 const ALIAS = { compat: 'loop', melody: 'play' };
-const ICON = { clock: '🕛', chords: '🎹', detect: '🔎', compat: '🧩', melody: '🎵', learn: '🎓', play: '👆', loop: '📦', change: '🔀', two: '🎧' };
+const ICON = { clock: '🕛', chords: '🎹', detect: '🔎', compat: '🧩', melody: '🎵', course: '📘', learn: '🎓', play: '👆', loop: '📦', change: '🔀', two: '🎧' };
 let cur = null, io = null;
 
 function observe(root) {
@@ -27,6 +27,7 @@ function show(tab) {
   if (cur && MP.tabs[cur].destroy) MP.tabs[cur].destroy();
   if (window.Synth) window.Synth.stop();
   cur = tab;
+  document.body.dataset.tab = tab; /* обучалке шапка тональности не нужна — тональность выбирается внутри урока */
   U.$$('#tabs [data-tab]').forEach(b => { const on = b.dataset.tab === tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
   const host = document.createElement('div');
   host.className = 'tabview';

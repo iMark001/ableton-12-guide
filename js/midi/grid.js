@@ -27,10 +27,11 @@ function rangeFor(key, notes, reg) {
 /* degrees: номер строки 1–7 от главной ноты (по нему видно аккорд «через одну»: 1, 3, 5) */
 /* hint: MIDI-ноты строк, которые надо нажать (строка мигает) */
 /* allRows: все 12 строк (как в Live без Fold), строки тональности светлее, ноты вне тональности — красные */
-function grid({ key, home = key.root, notes, steps, lo, hi, cellW = 26, rowH = 22, degrees = false, hint = [], allRows = false }) {
+/* plain: все 12 строк без подсветки тональности (урок «Ноты») */
+function grid({ key, home = key.root, notes, steps, lo, hi, cellW = 26, rowH = 22, degrees = false, hint = [], allRows = false, plain = false }) {
   const LABEL_W = degrees ? 64 : BASE_LABEL_W;
-  const scale = M.scalePcs(key.root, key.scale), root = M.mod12(home);
-  const rows = allRows ? Array.from({ length: hi - lo + 1 }, (_, i) => hi - i) : rowsFor(key, lo, hi);
+  const scale = plain ? Array.from({ length: 12 }, (_, i) => i) : M.scalePcs(key.root, key.scale), root = plain ? -1 : M.mod12(home);
+  const rows = allRows || plain ? Array.from({ length: hi - lo + 1 }, (_, i) => hi - i) : rowsFor(key, lo, hi);
   /* подписи как в Live со Scale: ноты тональности с её знаками (B♭, а не A♯) */
   const sp = M.spellScale(key.root, key.scale), spelled = new Map(sp.pcs.map((pc, i) => [pc, sp.notes[i]]));
   const label = m => M.pretty(M.midiName(m, spelled.get(M.mod12(m))));
@@ -38,7 +39,7 @@ function grid({ key, home = key.root, notes, steps, lo, hi, cellW = 26, rowH = 2
   const rowIdx = new Map(rows.map((m, i) => [m, i]));
   const out = [];
   rows.forEach((m, i) => {
-    const y = i * rowH, home = M.mod12(m) === root, oc = allRows && !scale.includes(M.mod12(m)) ? 'out' : '';
+    const y = i * rowH, home = M.mod12(m) === root, oc = allRows && !scale.includes(M.mod12(m)) ? 'out' : plain && [1, 3, 6, 8, 10].includes(M.mod12(m)) ? 'bk' : '';
     out.push(`<rect class="g-row ${oc} ${home ? 'home' : ''} ${hint.includes(m) ? 'hint' : ''}" x="${LABEL_W}" y="${y}" width="${steps * cellW}" height="${rowH}"/>`);
     out.push(`<rect class="g-key ${oc} ${home ? 'home' : ''}" x="0" y="${y}" width="${LABEL_W - 3}" height="${rowH - 1}" rx="3" data-m="${m}"/>`);
     const deg = degrees ? `${scale.indexOf(M.mod12(m)) + 1} · ` : '';

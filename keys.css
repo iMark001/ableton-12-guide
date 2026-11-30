@@ -97,3 +97,19 @@
 .sgrid .g-key.out + .g-lab{fill:#8f8da3}
 .sgrid .g-note.bad{fill:var(--k-fo);stroke:#4a0d0d}
 .ln-h{font-size:15px;margin-top:14px}
+
+/* обучалка */
+body[data-tab="course"] #keybar,body[data-tab="course"] .s2-h{display:none}
+.cs-chs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.cs-ch{padding:8px 14px;border-radius:12px;border:1px solid var(--line);font-weight:800;font-size:14px;color:var(--mut)}
+.cs-ch.on{background:rgba(255,201,60,.14);color:var(--acc);border-color:rgba(255,201,60,.5)}
+.cs-title{font-size:clamp(22px,2.8vw,32px);margin:10px 0 6px}
+.cs-key{margin:4px 0 8px;font-size:14px;color:#c9c7d6}
+.cs-key summary{cursor:pointer}
+.cs-key .kp{margin-top:8px}
+.cs-try{margin-top:14px}
+.cs-live{margin-top:12px;font-size:14px;color:#c9c7d6;background:rgba(255,255,255,.04);border-radius:12px;padding:10px 12px}
+.cs-nav{margin-top:16px}
+.sgrid .g-row.bk{fill:#232329}
+.sgrid .g-key.bk{fill:#1d1d25}
+.sgrid .g-key.bk + .g-lab{fill:#c9c7d6}
