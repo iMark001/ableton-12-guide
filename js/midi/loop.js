@@ -1,118 +1,88 @@
-/* Вкладка «Луп из пака»: тональность лупа (как в названии файла) + что в нём + аудио или MIDI →
-   один вердикт, клавиатура «общие / чужие», 3 шага в Ableton. Правила — KeyCore.partFit. */
+/* «Луп из пака» (шаг 3): тональность лупа + что в нём + аудио/MIDI → ответ одной строкой и одна строка
+   «что нажать в Ableton». Под «Подробнее»: клавиатура «почему» (жёлтые = совпадают, красные = чужие) и все шаги. */
 (function () {
 'use strict';
-const MP = window.MidiPage, U = MP.ui, M = window.MusicCore, K = window.KeyCore, D = window.KeysDraw;
-const LOW = KEY_RULES.minilab.low, STORE = 'abl-loop';
+const MP = window.MidiPage, U = MP.ui, M = window.MusicCore, K = window.KeyCore;
+const STORE = 'abl-loop';
 let el = null, unsub = null;
+const B = () => MP.keybar;
 
 function loadLoop() {
   try {
     const v = JSON.parse(sessionStorage.getItem(STORE) || 'null');
-    if (v && Number.isInteger(v.root) && ['major', 'minor'].includes(v.scale) && KEY_RULES.loopTypes.some(t => t.id === v.type)) return v;
+    if (v && Number.isInteger(v.root) && v.root >= 0 && v.root < 12 && ['major', 'minor'].includes(v.scale) && KEY_RULES.loopTypes.some(t => t.id === v.type)) return v;
   } catch (_) { /* без памяти */ }
-  return { root: 4, scale: 'minor', type: 'chords', midi: false };
+  return { root: 1, scale: 'minor', type: 'chords', midi: false };
 }
 const st = loadLoop();
 const save = () => { try { sessionStorage.setItem(STORE, JSON.stringify(st)); } catch (_) { /* без памяти */ } };
 
-/* ---------- тексты ---------- */
-function plural(n) {
-  const a = Math.abs(n) % 100, b = a % 10;
-  if (a > 10 && a < 20) return 'полутонов';
-  return b === 1 ? 'полутон' : b >= 2 && b <= 4 ? 'полутона' : 'полутонов';
-}
-const shiftText = n => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n)} ${plural(n)}`;
-const keyLong = k => U.keyTitle(k.root, k.scale).long;
-function fill(text, ctx) {
-  return String(text).replace(/\{(\w+)\}/g, (_, k) => (ctx[k] ?? `{${k}}`));
-}
+/* ---------- ответ ---------- */
 function verdictOf(r) {
   if (r.part === 'drums') return 'okDrums';
   if (r.verdict === 'listen' && r.homeDiff) return 'listenHome';
   if (r.verdict === 'shift' && r.after < 7) return 'shiftHalf';
   return r.verdict;
 }
-
-/* ---------- клавиатура: общие / чужие / нет в лупе ---------- */
-function compareMarks(project, loop) {
-  const f = K.foreignNotes(project, loop), marks = {};
-  const role = pc => (f.shared.includes(pc) ? 'sh' : f.foreign.includes(pc) ? 'fo' : f.missing.includes(pc) ? 'mi' : '');
-  for (let m = 0; m < 128; m++) {
-    const pc = M.mod12(m), cls = role(pc);
-    if (cls) marks[m] = { cls, badge: pc === M.mod12(project.root) ? '★' : '' };
-  }
-  return marks;
+function stepList(r) {
+  if (r.part === 'hit' && !st.midi) return KEY_RULES.parts.find(p => p.id === 'kick').steps;
+  return st.midi ? KEY_RULES.steps.midi : KEY_RULES.steps.audio;
 }
-function keysCompare(project, loop, title) {
-  return `<div class="lp-keys"><h4>${U.esc(title)}</h4>
-    ${D.minilab({ from: LOW, marks: compareMarks(project, loop) })}
-    ${D.legend([['sh', 'общие — звучат вместе'], ['fo', 'чужие — будут фальшивить'], ['mi', 'есть только у тебя']])}
-  </div>`;
-}
-
-/* ---------- выбор ---------- */
-function rootChips() {
-  return Array.from({ length: 12 }, (_, pc) => {
-    const nm = M.SHARP[pc] === M.FLAT[pc] ? M.SHARP[pc] : `${M.SHARP[pc]}/${M.FLAT[pc]}`;
-    return `<button class="chip sm ${pc === st.root ? 'on' : ''}" data-lroot="${pc}">${U.esc(M.pretty(nm))}</button>`;
-  }).join('');
-}
-function picks() {
-  const sc = ['minor', 'major'].map(id => `<button class="chip sm ${id === st.scale ? 'on' : ''}" data-lscale="${id}">${M.SCALES[id].name} <small>${id === 'minor' ? 'm, min' : 'maj'}</small></button>`).join('');
-  const types = KEY_RULES.loopTypes.map(t => `<button class="chip ${t.id === st.type ? 'on' : ''}" data-ltype="${t.id}">${U.esc(t.name)}${t.hint ? ` <small>${U.esc(t.hint)}</small>` : ''}</button>`).join('');
-  const kind = `<button class="chip sm ${!st.midi ? 'on' : ''}" data-lmidi="0">Аудио (.wav)</button><button class="chip sm ${st.midi ? 'on' : ''}" data-lmidi="1">MIDI (.mid)</button>`;
-  return `<div class="lp-picks">
-    <div class="lp-q"><b>1. Тональность лупа</b> <span class="muted small">как написано в названии файла: «Am», «F#min», «C maj»</span><div class="chips">${rootChips()}</div><div class="chips">${sc}</div></div>
-    <div class="lp-q"><b>2. Что в лупе</b><div class="chips">${types}</div></div>
-    <div class="lp-q"><b>3. Файл</b><div class="chips">${kind}</div></div>
-  </div>`;
-}
-
-/* ---------- результат ---------- */
-function steps(r, project) {
-  if (r.part === 'drums' || r.shift === 0) return '';
-  const n = MP.keybar.names(project);
-  const ctx = { n: shiftText(r.shift), abs: Math.abs(r.shift), dir: r.shift > 0 ? '↑' : '↓', root: n.root, fifth: n.fifth, scale: n.scale };
-  /* удар с нотой лежит в Drum Rack / Simpler — там подстройка через Tuner и Transpose */
-  const hit = r.part === 'hit' && !st.midi;
-  const list = hit ? KEY_RULES.parts.find(p => p.id === 'kick').steps : st.midi ? KEY_RULES.steps.midi : KEY_RULES.steps.audio;
-  const title = hit ? 'Как подстроить в Ableton' : `Как сдвинуть в Ableton ${st.midi ? '(MIDI-клип)' : '(аудиоклип)'}`;
-  return `<div class="lp-how"><h4>${title}</h4>
-    <ol class="pp-steps">${list.map(s => `<li><b>${U.esc(fill(s.do, ctx))}</b><span>👀 ${U.esc(fill(s.see, ctx))}</span></li>`).join('')}</ol></div>`;
+/* одна строка «что нажать»: главный шаг (для аудио — Pitch, для MIDI — стрелки) */
+function mainStep(r, ctx) {
+  if (r.part === 'drums' || r.verdict === 'ok') return 'Перетащи луп в трек — темп подстроит Warp.';
+  if (r.verdict === 'avoid' || r.verdict === 'listen') return B().fill(KEY_RULES.verdicts[verdictOf(r)].text, ctx);
+  const list = stepList(r), s = r.part === 'hit' && !st.midi ? list[1] : st.midi ? list[1] : list[0];
+  return B().fill(s.do, ctx);
 }
 function result() {
   const project = U.state.key, loop = { root: st.root, scale: st.scale };
   const r = K.partFit(st.type, loop, project, { midi: st.midi });
-  const v = KEY_RULES.verdicts[verdictOf(r)], n = MP.keybar.names(project);
-  const rest = 7 - (r.after ?? 7), left = rest === 1 ? '1 нота' : `${rest} ноты`;
-  const ctx = { n: shiftText(r.shift), loop: keyLong(loop), key: keyLong(project), root: n.root, fifth: n.fifth, left };
-  const quality = r.quality && r.shift !== 0 && !st.midi ? `<p class="muted small">${U.esc(KEY_RULES.quality[r.quality])}</p>` : '';
-  const after = r.shift !== 0 && r.part !== 'drums' && r.part !== 'hit'
-    ? keysCompare(project, { root: M.mod12(loop.root + r.shift), scale: loop.scale }, `После сдвига на ${shiftText(r.shift)}`) : '';
-  return `<div class="lp-verdict v-${U.esc(r.verdict)}">
-      <span class="big">${v.icon}</span>
-      <div><h3>${U.esc(fill(v.title, ctx))}</h3><p>${U.esc(fill(v.text, ctx))}</p>${quality}</div>
-    </div>
-    <p class="muted small">Луп в <b>${U.esc(keyLong(loop))}</b> → твой трек в <b>${U.esc(keyLong(project))}</b>. Общих клавиш: ${r.shared} из 7.</p>
-    ${r.part === 'drums' ? '' : keysCompare(project, loop, 'Сейчас: клавиши лупа и твои')}
-    ${after}
-    ${steps(r, project)}`;
+  const v = KEY_RULES.verdicts[verdictOf(r)], n = B().names(project);
+  const rest = 7 - (r.after ?? 7);
+  const ctx = { n: B().shiftText(r.shift), abs: Math.abs(r.shift), dir: r.shift > 0 ? '↑' : '↓', loop: B().keyLong(loop), key: B().keyLong(project),
+    root: n.root, fifth: n.fifth, scale: n.scale, left: rest === 1 ? '1 нота' : `${rest} ноты` };
+  const f = K.foreignNotes(project, loop);
+  const why = r.part === 'drums' ? '' : `<h4>Почему: клавиши лупа в ${U.esc(B().keyLong(loop))}</h4>
+    ${B().twoColor({ from: B().LOW, pcs: f.shared, bad: f.foreign, star: M.mod12(project.root) })}
+    <p class="muted small">Жёлтые — совпадают с твоими, красные — чужие (будут фальшивить). Совпадает ${r.shared} из 7.</p>`;
+  const quality = r.quality && r.shift !== 0 && !st.midi && r.part !== 'drums' ? `<p class="muted small">${U.esc(KEY_RULES.quality[r.quality])}</p>` : '';
+  const steps = r.part === 'drums' || r.shift === 0 ? '' : `<h4>Все шаги в Ableton</h4>${B().stepsList(stepList(r), ctx)}`;
+  return B().answer({
+    icon: v.icon, say: B().fill(v.title, ctx),
+    sub: U.esc(mainStep(r, ctx)),
+    more: `<p>${U.esc(B().fill(v.text, ctx))}</p>${quality}${why}${steps}
+      <h4>Ещё случаи</h4><ul class="pp-rule">${KEY_RULES.more.map(([h, t]) => `<li><b>${U.esc(h)}</b> ${U.esc(t)}</li>`).join('')}</ul>`,
+  });
+}
+
+/* ---------- выбор ---------- */
+function picks() {
+  const roots = Array.from({ length: 12 }, (_, pc) => {
+    const nm = M.SHARP[pc] === M.FLAT[pc] ? M.SHARP[pc] : `${M.SHARP[pc]}/${M.FLAT[pc]}`;
+    return `<button class="chip sm ${pc === st.root ? 'on' : ''}" data-lroot="${pc}">${U.esc(M.pretty(nm))}</button>`;
+  }).join('');
+  const sc = ['minor', 'major'].map(id => `<button class="chip sm ${id === st.scale ? 'on' : ''}" data-lscale="${id}">${M.SCALES[id].name} <small>${id === 'minor' ? 'm, min' : 'maj'}</small></button>`).join('');
+  const types = KEY_RULES.loopTypes.map(t => `<button class="chip sm ${t.id === st.type ? 'on' : ''}" data-ltype="${t.id}">${U.esc(t.name)}</button>`).join('');
+  const kind = `<button class="chip sm ${!st.midi ? 'on' : ''}" data-lmidi="0">Аудио (.wav)</button><button class="chip sm ${st.midi ? 'on' : ''}" data-lmidi="1">MIDI (.mid)</button>`;
+  return `<div class="lp-picks">
+    <div class="lp-q"><b>Луп в</b> <span class="muted small">как в названии файла: «Am», «F#min», «C maj»</span><div class="chips">${roots}</div><div class="chips">${sc}</div></div>
+    <div class="lp-q"><b>Что в лупе</b><div class="chips">${types}</div></div>
+    <div class="lp-q"><b>Файл</b><div class="chips">${kind}</div></div>
+  </div>`;
 }
 function render() {
   if (!el) return;
-  el.innerHTML = `<div class="lp">
-    <p class="lead">Нашёл луп или MIDI в паке? Три ответа — и видно: брать как есть, сдвинуть или искать другой.</p>
+  el.innerHTML = `<section class="step s3">
+    <h2><span class="stepn">3</span>Какой луп?</h2>
     ${picks()}
-    <div class="lp-res">${result()}</div>
-    <details class="lp-more"><summary>Ещё случаи</summary>
-      <ul>${KEY_RULES.more.map(([h, t]) => `<li><b>${U.esc(h)}</b> ${U.esc(t)}</li>`).join('')}</ul></details>
-  </div>`;
+    ${result()}
+  </section>`;
 }
 function onClick(e) {
   const r = e.target.closest('[data-lroot]'), s = e.target.closest('[data-lscale]'), t = e.target.closest('[data-ltype]');
   const md = e.target.closest('[data-lmidi]'), k = e.target.closest('[data-m]');
-  if (k) { U.sound(S => S.play([{ midi: Number(k.dataset.m), at: 0, dur: 0.6, vel: 0.8 }])); return; }
+  if (k) { B().playNote(k.dataset.m); return; }
   if (r) st.root = Number(r.dataset.lroot);
   else if (s) st.scale = s.dataset.lscale;
   else if (t) st.type = t.dataset.ltype;
