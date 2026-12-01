@@ -1,4 +1,4 @@
-/* Страница MIDI: вкладки по hash (#clock, #chords, #detect, #compat, #melody). */
+/* Страница MIDI: вкладки по hash; порядок — на странице (#tabs data-order / data-tools). Старый адрес #compat ведёт в «Луп из пака». */
 (function () {
 'use strict';
 const MP = window.MidiPage, U = MP.ui;

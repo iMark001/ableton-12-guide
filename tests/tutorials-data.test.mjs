@@ -31,7 +31,7 @@ const BANNED = [
   /instagram/i, /youtube/i,
 ];
 /* Разделы сайта, на которые можно ссылаться: страница → допустимые якоря. */
-const MIDI_TABS = ['clock', 'chords', 'detect', 'compat', 'melody'];
+const MIDI_TABS = ['examples', 'course', 'play', 'loop', 'change', 'two', 'clock', 'chords', 'detect', 'melody', 'compat'];
 const MINILAB_TABS = ['setup', 'controls', 'layouts', 'tester'];
 const AUTO_TABS = ['basics', 'record', 'edit', 'recipes'];
 function linkOk(href) {

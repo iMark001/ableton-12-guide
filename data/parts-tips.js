@@ -28,7 +28,7 @@ const SC_PLUGIN = 'Сайдчейн в плагин (Pro-Q 4, Volcano 3, Saturn 
     'Deep house «chord memory»: Chord без Use Current Scale, сдвиги +3, +10, +14 — одна нота даёт m9, и аккорд едет параллельно за басом.',
     'Стэбы мимо кика: офбит (шаги 3, 7, 11, 15) или 3-3-2 не спорят с киком сами.',
   ] }],
-  ['fx', { tips: ['Ресэмплинг: Freeze → Flatten или запись на аудиодорожку, потом в Simpler — Reverse, Transpose −12, Warp. Так рождаются авторские звуки.', 'Fred again..: шумовые лупы и райзеры сайдчейни к кику.'] }],
+  ['fx', { tips: ['Ресэмплинг: Bounce Track in Place (так в Live 12.2 называется бывший Freeze → Flatten) или Bounce to New Track (Cmd+B), потом в Simpler — Reverse, Transpose −12, Warp. Так рождаются авторские звуки.', 'Шумовые лупы и райзеры сайдчейни к кику.'] }],
   ['drums', { tips: [
     'Свинг через Groove Pool: MPC 16 Swing ≈ 54–58 для house и tech house, 58–66 для UK garage, 56–62 для afro. Кик не свингуй.',
     'С Live 12.1 грув по умолчанию применяется к новым MIDI-клипам, но Global Groove Amount стоит на 0% — если свинг «не работает», подними его.',

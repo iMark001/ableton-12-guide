@@ -9,8 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="midi.css">
+<link rel="stylesheet" href="styles.css?v=1201">
+<link rel="stylesheet" href="midi.css?v=1201">
+<link rel="stylesheet" href="keys.css?v=1201">
 </head>
 <body>
 <div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
@@ -31,39 +32,56 @@
 
 <main class="wrap">
   <section class="mhero">
-    <span class="eyebrow"><i></i>Ableton Live 12 · MIDI</span>
-    <h1>Ноты, аккорды и тональности — <span class="grad">на часах</span></h1>
-    <p>12 нот — это 12 часов на циферблате. Аккорд — фигура, гамма — фигура, тональность — та же фигура, только повёрнутая. Без сольфеджио, сразу в пиано-ролл.</p>
+    <span class="eyebrow"><i></i>Ableton Live 12 · MiniLab 3</span>
+    <h1>Ноты по жанрам — <span class="grad">басы, аккорды, мелодии</span></h1>
+    <p>Готовые партии пиано-роллом, как в Live: тональность, темп, что загрузить, почему это звучит и что поменять. Слушай, скачивай .mid, повторяй у себя.</p>
   </section>
-  <nav class="tabs" id="tabs" role="tablist" aria-label="Разделы"></nav>
+  <div id="keybar"></div>
+  <h2 class="s2-h"><span class="stepn">2</span>Что делаешь?</h2>
+  <nav class="tabs big" id="tabs" role="tablist" aria-label="Что делаешь" data-order="examples course play loop change two" data-tools="chords detect clock melody"></nav>
   <div id="tab"></div>
 </main>
 
 <footer class="wrap disc">
+  Правила «что жать» и примеры нот — по разбору <a href="https://ableton.onefootstep.us" target="_blank" rel="noopener">ableton.onefootstep.us</a> (источник идей), пересказ и перенос в твою тональность наши.
   Факты про Ableton (Scale, Fold, Transpose, MIDI Tools, Chord) сверены с официальным мануалом Live 12: <a href="https://www.ableton.com/en/live-manual/12/editing-midi/" target="_blank" rel="noopener">Editing MIDI</a>, <a href="https://www.ableton.com/en/live-manual/12/midi-tools/" target="_blank" rel="noopener">MIDI Tools</a>, <a href="https://www.ableton.com/en/live-manual/12/live-midi-effect-reference/" target="_blank" rel="noopener">MIDI Effect Reference</a>.
   Определение тональности — по профилям Крумхансла, это подсказка, а не истина: проверяй на слух. MIDI-файлы обрабатываются только в браузере и никуда не отправляются.
   Сайт не связан с Ableton AG, все торговые марки принадлежат их владельцам.
 </footer>
 
-<script src="data/core.js"></script>
-<script src="data/parts.js"></script>
-<script src="data/parts-drums.js"></script>
-<script src="data/parts-mix.js"></script>
-<script src="data/parts-sound.js"></script>
-<script src="data/parts-plugins.js"></script>
-<script src="data/parts-tips.js"></script>
-<script src="js/partview.js"></script>
-<script src="js/music-core.js"></script>
-<script src="js/zip.js"></script>
-<script src="js/audio.js"></script>
-<script src="js/midi/ui.js"></script>
-<script src="js/midi/parts.js"></script>
-<script src="js/midi/clock.js"></script>
-<script src="js/midi/chords.js"></script>
-<script src="js/midi/detect.js"></script>
-<script src="js/midi/compat.js"></script>
-<script src="js/midi/melody.js"></script>
-<script src="js/midi/recipes.js"></script>
-<script src="js/midi/main.js"></script>
+<script src="data/core.js?v=1201"></script>
+<script src="data/parts.js?v=1201"></script>
+<script src="data/parts-drums.js?v=1201"></script>
+<script src="data/parts-mix.js?v=1201"></script>
+<script src="data/parts-sound.js?v=1201"></script>
+<script src="data/parts-plugins.js?v=1201"></script>
+<script src="data/parts-tips.js?v=1201"></script>
+<script src="js/partview.js?v=1201"></script>
+<script src="js/music-core.js?v=1201"></script>
+<script src="js/key-core.js?v=1201"></script>
+<script src="js/keys-draw.js?v=1201"></script>
+<script src="data/key-rules.js?v=1201"></script>
+<script src="data/notes-lib.js?v=1201"></script>
+<script src="data/course.js?v=1201"></script>
+<script src="data/note-examples.js?v=1201"></script>
+<script src="js/zip.js?v=1201"></script>
+<script src="js/audio.js?v=1201"></script>
+<script src="js/midi/ui.js?v=1201"></script>
+<script src="js/midi/parts.js?v=1201"></script>
+<script src="js/midi/grid.js?v=1201"></script>
+<script src="js/midi/keybar.js?v=1201"></script>
+<script src="js/midi/course.js?v=1201"></script>
+<script src="js/midi/exroll.js?v=1201"></script>
+<script src="js/midi/examples.js?v=1201"></script>
+<script src="js/midi/play.js?v=1201"></script>
+<script src="js/midi/loop.js?v=1201"></script>
+<script src="js/midi/change.js?v=1201"></script>
+<script src="js/midi/two.js?v=1201"></script>
+<script src="js/midi/clock.js?v=1201"></script>
+<script src="js/midi/chords.js?v=1201"></script>
+<script src="js/midi/detect.js?v=1201"></script>
+<script src="js/midi/melody.js?v=1201"></script>
+<script src="js/midi/recipes.js?v=1201"></script>
+<script src="js/midi/main.js?v=1201"></script>
 </body>
 </html>

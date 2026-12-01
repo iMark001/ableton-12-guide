@@ -231,5 +231,5 @@ const NOTE_EXAMPLES = [
   { id: 'ax-bloom', genre: 'ambient', sub: 'Ambient', title: 'Ноты распускаются по одной',
     key: { root: 2, scale: 'minor' }, bpm: 70, bars: 4, load: 'пиано (Sampler) + Echo + Reverb', from: 'amb-bloom',
     why: 'Каждая новая нота входит позже и звучит до конца — получается раскрывающееся облако.',
-    variation: 'Пусти через Spectral Time (Freeze) — облако застынет.' },
+    variation: 'Пусти через Spectral Time (раздел Freezer) — облако застынет.' },
 ];
