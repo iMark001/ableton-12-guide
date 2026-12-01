@@ -35,10 +35,11 @@ const MIDI_TABS = ['examples', 'course', 'play', 'loop', 'change', 'two', 'clock
 const MINILAB_TABS = ['setup', 'controls', 'layouts', 'tester'];
 const AUTO_TABS = ['basics', 'record', 'edit', 'recipes'];
 function linkOk(href) {
-  const m = /^(index|midi|minilab|automation|tutorials)\.html#([a-z0-9-]+)$/.exec(href);
+  if (href === 'index.html') return true; /* «Жанры» */
+  const m = /^(index|devices|midi|minilab|automation|tutorials)\.html#([a-z0-9-]+)$/.exec(href);
   if (!m) return false;
   const [, page, anchor] = m;
-  if (page === 'index') {
+  if (page === 'index' || page === 'devices') {
     if (anchor.startsWith('d-')) return DEVICE_IDS.has(anchor.slice(2));
     if (anchor.startsWith('p-')) return anchor.slice(2) in INSTRUMENTS;
     return anchor === 'parts';

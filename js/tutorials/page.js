@@ -18,10 +18,12 @@ function load(key, ok) {
 function save(key, v) {
   try { sessionStorage.setItem(key, v); } catch { /* приватный режим — выбор просто не запомнится */ }
 }
-/* ссылки: на тестовой странице — на тестовые версии (каталог устройств — test_view.html) */
-const IDX = /\/test_[^/]*$/.test(location.pathname) ? 'test_view.html' : 'index.html';
+/* ссылки: на тестовой странице — на тестовые версии (каталог устройств — test_view.html, «Жанры» — test_genres.html) */
+const TEST = /\/test_[^/]*$/.test(location.pathname);
+const IDX = TEST ? 'test_view.html' : 'devices.html';
 function href(h) {
-  if (h.startsWith('index.html')) return IDX + h.slice('index.html'.length);
+  if (/^(index|devices)\.html#(d-|p-|g-|parts)/.test(h)) return IDX + h.slice(h.indexOf('#'));
+  if (h === 'index.html' || h.startsWith('index.html#')) return (TEST ? 'test_genres.html' : 'index.html') + h.slice('index.html'.length);
   const m = /^(midi|minilab|automation|tutorials)\.html(#.*)?$/.exec(h);
   return m ? `${T.page(m[1])}${m[2] || ''}` : h;
 }

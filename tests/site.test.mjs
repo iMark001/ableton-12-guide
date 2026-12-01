@@ -9,6 +9,8 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const MAX_LINES = 800;
 /* Меню сайта: подписи по порядку (одинаковые на всех страницах) */
 const MENU = ['Устройства', 'MIDI и ноты', 'MiniLab 3', 'Автоматизация', 'Туториалы'];
+/* Новое меню (этап E): сначала на тестовых страницах, после «ОК» — на живых */
+const MENU_NEW = ['Жанры', 'Ноты и тональность', 'Устройства', 'Уроки', 'MiniLab 3'];
 
 function walk(dir, exts, out = []) {
   for (const name of readdirSync(join(ROOT, dir))) {
@@ -47,7 +49,7 @@ test('меню одинаковое на всех страницах', () => {
   for (const p of pages) {
     const menu = menuOf(read(p));
     assert.ok(menu, `${p}: нет меню`);
-    assert.deepEqual(menu.map(a => a.label), MENU, p);
+    assert.deepEqual(menu.map(a => a.label), p.startsWith('test_') ? MENU_NEW : MENU, p);
   }
 });
 
