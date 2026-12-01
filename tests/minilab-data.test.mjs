@@ -199,11 +199,13 @@ test('909 Core Kit: пэды, ноты и макросы совпадают с �
   assert.ok(top.length > 0);
 });
 
-test('меню из 4 пунктов на всех страницах сайта', () => {
-  for (const page of ['index.html', 'midi.html', 'minilab.html', 'automation.html']) {
-    const nav = /<nav>([\s\S]*?)<\/nav>/.exec(read(page))[1];
-    for (const href of ['midi.html', 'minilab.html', 'automation.html']) assert.ok(nav.includes(`href="${href}"`), `${page}: нет ссылки ${href}`);
-    assert.ok(!nav.includes('test_'), `${page}: ссылка на тестовую страницу`);
-    assert.equal((nav.match(/class="on"/g) || []).length, page === 'index.html' ? 0 : 1, `${page}: подсвечен свой пункт`);
+test('MiniLab 3 и Автоматизация: один пункт меню и переключатель между страницами', () => {
+  for (const page of ['minilab.html', 'automation.html']) {
+    const html = read(page), nav = /<header class="top">[\s\S]*?<nav>([\s\S]*?)<\/nav>/.exec(html)[1];
+    assert.ok(/<a href="minilab\.html" class="on">MiniLab 3<\/a>/.test(nav), `${page}: в меню подсвечен MiniLab 3`);
+    const sw = /<nav class="subswitch"[^>]*>([\s\S]*?)<\/nav>/.exec(html);
+    assert.ok(sw && sw[1].includes('href="minilab.html"') && sw[1].includes('href="automation.html"'), `${page}: нет переключателя`);
+    assert.equal((sw[1].match(/class="on"/g) || []).length, 1, `${page}: в переключателе подсвечена одна страница`);
+    assert.ok(!html.includes('test_'), `${page}: ссылка на тестовую страницу`);
   }
 });

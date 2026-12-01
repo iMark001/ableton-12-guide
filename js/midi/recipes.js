@@ -7,8 +7,8 @@ const MAP = { sub: 'sub', bass: 'bass', chords: 'keys', pad: 'pad', pluck: 'pluc
 MP.recipes = {
   markup(part) {
     const id = MAP[part] || part;
-    return `${window.PartView.makeMarkup(id, { base: 'index.html', kinds: ['live', 'serum', 'diva'] })}
-      <a class="btn sm" href="index.html#p-${id}">Обработка этой партии: цепочка эффектов →</a>`;
+    return `${window.PartView.makeMarkup(id, { base: 'devices.html', kinds: ['live', 'serum', 'diva'] })}
+      <a class="btn sm" href="devices.html#p-${id}">Обработка этой партии: цепочка эффектов →</a>`;
   },
 };
 })();

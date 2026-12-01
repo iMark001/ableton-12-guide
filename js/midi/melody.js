@@ -120,7 +120,7 @@ function render() {
         <p class="muted">MIDI Tools: окно клипа → панель Transform или Generate. Применить — <kbd>Cmd</kbd>+<kbd>Enter</kbd>. Если в клипе включена гамма, инструменты работают в её ступенях.</p>
         <ul class="tools">${TOOLS.map(t => `<li><b>${esc(t[0])}</b> <span class="badge v">${esc(t[1])}</span> ${esc(t[2])}</li>`).join('')}</ul>
         <p class="muted">MIDI-эффекты на дорожке (разбор каждого — в гиде по устройствам):</p>
-        <div class="chips">${EFFECTS.map(e => `<a class="chip sm" href="index.html#d-${e[0]}" title="${esc(e[2])}">${esc(e[1])}</a>`).join('')}</div></div>
+        <div class="chips">${EFFECTS.map(e => `<a class="chip sm" href="devices.html#d-${e[0]}" title="${esc(e[2])}">${esc(e[1])}</a>`).join('')}</div></div>
     </div>`;
 }
 function onClick(e) {

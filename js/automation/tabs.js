@@ -3,7 +3,7 @@
 'use strict';
 const T = window.Tabs, L = window.AutoLane, P = window.MiniPanel;
 const NAME = Object.fromEntries(CATALOG.map(d => [d.id, d.name]));
-const devLink = id => `<a class="chip sm" href="index.html#d-${T.esc(id)}">${T.esc(NAME[id] || id)}</a>`;
+const devLink = id => `<a class="chip sm" href="devices.html#d-${T.esc(id)}">${T.esc(NAME[id] || id)}</a>`;
 let lane = null;
 const stopLane = () => { if (lane) lane.destroy(); lane = null; };
 

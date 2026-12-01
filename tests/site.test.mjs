@@ -49,7 +49,7 @@ test('меню одинаковое на всех страницах', () => {
   for (const p of pages) {
     const menu = menuOf(read(p));
     assert.ok(menu, `${p}: нет меню`);
-    assert.deepEqual(menu.map(a => a.label), p.startsWith('test_') ? MENU_NEW : MENU, p);
+    assert.deepEqual(menu.map(a => a.label), MENU_NEW, p);
   }
 });
 

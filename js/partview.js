@@ -6,7 +6,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const KIND = { live: { name: 'Ableton Live 12', icon: '🟡' }, serum: { name: 'Serum 2', icon: '🟦' }, diva: { name: 'Diva', icon: '🟪' }, sample: { name: 'Сэмплы', icon: '🎚️' } };
 const guide = () => (typeof PART_GUIDE === 'object' ? PART_GUIDE : {});
 const styleName = id => (typeof STYLES === 'object' && STYLES[id] ? STYLES[id].name : id);
-/* ссылка на страницу устройства гида; base — '' на index.html и 'index.html' на midi.html */
+/* ссылка на страницу устройства гида; base — '' на devices.html и 'devices.html' на других страницах */
 const devLink = (id, name, base) => (id ? `<a class="devl" href="${base}#d-${esc(id)}">${esc(name)}</a>` : `<b>${esc(name)}</b>`);
 
 function params(list) {

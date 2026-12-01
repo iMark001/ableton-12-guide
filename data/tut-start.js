@@ -13,7 +13,7 @@ tutAdd('start', [
       { do: 'Нажми B.', see: 'Режим рисования: клик по сетке в клипе ставит ноту, по дорожке автоматизации — точку.' },
     ],
     devices: [],
-    links: [{ href: 'index.html#parts', label: 'Обработка по партиям' }],
+    links: [{ href: 'devices.html#parts', label: 'Обработка по партиям' }],
     why: 'Всё остальное в Live — комбинации этих действий. Запомнишь пять клавиш — работать станет в разы быстрее.',
   },
   {
@@ -30,7 +30,7 @@ tutAdd('start', [
       { do: 'Cmd+R — переименуй дорожку в «Бас».', see: 'Порядок с первой минуты сэкономит время в сведении.' },
     ],
     devices: ['operator'],
-    links: [{ href: 'midi.html#chords', label: 'Подобрать аккорды и корни' }, { href: 'index.html#p-sub', label: 'Саб и бас: обработка' }],
+    links: [{ href: 'midi.html#chords', label: 'Подобрать аккорды и корни' }, { href: 'devices.html#p-sub', label: 'Саб и бас: обработка' }],
     why: 'Бас и барабаны — фундамент трека. Синус даёт чистый низ, на котором всё остальное строится.',
   },
   {
@@ -71,7 +71,7 @@ tutAdd('start', [
       { do: 'Добавь Reverb с небольшим Dry/Wet и опусти фейдер дорожки.', see: 'Синт сидит позади баса и бочки.' },
     ],
     devices: ['wavetable', 'reverb'],
-    links: [{ href: 'midi.html#chords', label: 'Аккорды и прогрессии (.mid)' }, { href: 'index.html#d-wavetable', label: 'Wavetable: все ручки' }],
+    links: [{ href: 'midi.html#chords', label: 'Аккорды и прогрессии (.mid)' }, { href: 'devices.html#d-wavetable', label: 'Wavetable: все ручки' }],
     why: 'Движение во времени (огибающая, LFO) делает даже простой звук «дорогим». Ручку можно крутить и руками — но модуляция делает это сама на каждой ноте.',
   },
   {
@@ -108,7 +108,7 @@ tutAdd('start', [
       { do: 'EQ Eight: срежь низ (Low Cut), чтобы плак не спорил с басом.', see: 'Низ остаётся басу и кику.' },
     ],
     devices: ['wavetable', 'saturator', 'eq-eight'],
-    links: [{ href: 'index.html#p-pluck', label: 'Плак: цепочка обработки' }],
+    links: [{ href: 'devices.html#p-pluck', label: 'Плак: цепочка обработки' }],
     why: 'Плак — короткий звук: он оставляет паузы между нотами, поэтому мелодия читается даже в плотном миксе.',
   },
   {
@@ -125,7 +125,7 @@ tutAdd('start', [
       { do: 'На дорожку Main поставь Limiter. Поднимай громкость трека, пока Limiter срезает лишь пару dB.', see: 'Трек громче, но без искажений.' },
     ],
     devices: ['compressor', 'eq-eight', 'limiter'],
-    links: [{ href: 'tutorials.html#mix', label: 'Дальше: сведение и мастеринг' }, { href: 'index.html#p-master', label: 'Мастер: цепочка' }],
+    links: [{ href: 'tutorials.html#mix', label: 'Дальше: сведение и мастеринг' }, { href: 'devices.html#p-master', label: 'Мастер: цепочка' }],
     why: 'Запас по громкости, сайдчейн и чистка низа решают 80 % проблем первого микса. Лимитер — последний, а не главный шаг.',
   },
 ]);

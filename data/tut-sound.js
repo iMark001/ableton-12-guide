@@ -16,7 +16,7 @@ tutAdd('sound', [
       { do: 'Chorus-Ensemble (Amount, Rate по вкусу), EQ Eight: Low Cut чуть ниже основной ноты, подъём около 3 kHz. Потом Delay и Reverb.', see: 'Лид читается в миксе и стоит в пространстве.' },
     ],
     devices: ['wavetable', 'amp', 'saturator', 'chorus-ensemble', 'eq-eight', 'delay', 'reverb'],
-    links: [{ href: 'index.html#p-lead', label: 'Лид: цепочки обработки' }],
+    links: [{ href: 'devices.html#p-lead', label: 'Лид: цепочки обработки' }],
     why: 'Резкая огибающая даёт ритм, Unison — ширину, а Amp + Saturator — плотные верхние гармоники, которые прорезают микс.',
   },
   {
@@ -64,7 +64,7 @@ tutAdd('sound', [
       { do: 'Saturator → EQ Eight (подъём около 1 kHz) → Utility с Bass Mono около 120 Hz.', see: 'Бас слышен и на маленьких колонках, низ в моно.' },
     ],
     devices: ['operator', 'lfo', 'saturator', 'eq-eight', 'utility'],
-    links: [{ href: 'index.html#p-bass', label: 'Бас: цепочки обработки' }, { href: 'automation.html#recipes', label: 'Автоматизация по стилям' }],
+    links: [{ href: 'devices.html#p-bass', label: 'Бас: цепочки обработки' }, { href: 'automation.html#recipes', label: 'Автоматизация по стилям' }],
     why: 'Синус держит низ, а движение фильтра и нот даёт басу «голос». Мелкая случайность ломает монотонность петли.',
   },
   {
@@ -80,7 +80,7 @@ tutAdd('sound', [
       { do: 'Играй аккорды. Подчисти EQ Eight и, если нужно, лёгкой компрессией.', see: 'Свой пэд, которого нет ни в одном паке.' },
     ],
     devices: ['reverb', 'simpler', 'eq-eight'],
-    links: [{ href: 'index.html#p-pad', label: 'Пэд: обработка' }],
+    links: [{ href: 'devices.html#p-pad', label: 'Пэд: обработка' }],
     why: 'Реверб «размазывает» звук в гармоничное облако, а Simpler превращает его в играбельный инструмент.',
   },
   {
@@ -191,7 +191,7 @@ tutAdd('sound', [
       { do: 'Длинный Reverb. В нотах аккорда сдвинь каждую ноту на волосок по времени.', see: 'Аккорды звучат «руками», хвосты тянутся между ними.' },
     ],
     devices: ['wavetable', 'saturator', 'auto-pan-tremolo', 'cabinet', 'echo', 'reverb'],
-    links: [{ href: 'index.html#p-keys', label: 'Клавишные: обработка' }],
+    links: [{ href: 'devices.html#p-keys', label: 'Клавишные: обработка' }],
     why: 'Даб-техно держится на эхе и пространстве: короткий аккорд + длинное отфильтрованное эхо = глубина.',
   },
   {
@@ -206,7 +206,7 @@ tutAdd('sound', [
       { do: 'Нарисуй ноты четвертями и восьмыми, перед дропом — короче.', see: 'Каждая нота запускает фразу заново: «з-з-заикание».' },
     ],
     devices: ['simpler'],
-    links: [{ href: 'index.html#p-vocal', label: 'Вокал: обработка' }],
+    links: [{ href: 'devices.html#p-vocal', label: 'Вокал: обработка' }],
     why: 'Повтор начала фразы — простейший хук: голос становится ритм-инструментом.',
   },
   {

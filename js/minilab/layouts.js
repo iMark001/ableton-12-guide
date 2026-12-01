@@ -41,7 +41,7 @@ function knobCard(k, i) {
   const c = ctlOf(k);
   return `<div class="kcardm" style="animation-delay:${i * 50}ms"><div class="kt"><span class="kno">${i + 1}</span><b>${T.esc(k.label)}</b></div>
     <div class="kr">${W.knob(pos(k))}<div><div class="val">${T.esc(fmt(k, k.v))}</div><div class="rg">Min ${T.esc(fmt(k, k.from))} → Max ${T.esc(fmt(k, k.to))}</div></div></div>
-    <a class="dl" href="index.html#d-${T.esc(k.dev)}">${T.esc(NAME[k.dev] || k.dev)} → ${T.esc(c ? c.name : k.ctl)}</a>
+    <a class="dl" href="devices.html#d-${T.esc(k.dev)}">${T.esc(NAME[k.dev] || k.dev)} → ${T.esc(c ? c.name : k.ctl)}</a>
     <p>${T.esc(k.why)}</p></div>`;
 }
 function layoutView() {
@@ -50,7 +50,7 @@ function layoutView() {
   const kpos = Object.fromEntries(l.knobs.map((k, i) => [`enc${i + 1}`, pos(k)]));
   const auto = l.auto.filter(a => !st.style || a.styles.includes(st.style));
   return `<p class="lnote">${T.esc(l.note)}</p>
-    <div class="flow">${l.chain.map((id, i) => `${i ? '<span class="arr"></span>' : ''}<a class="n" href="index.html#d-${T.esc(id)}">${T.esc(NAME[id] || id)}</a>`).join('')}</div>
+    <div class="flow">${l.chain.map((id, i) => `${i ? '<span class="arr"></span>' : ''}<a class="n" href="devices.html#d-${T.esc(id)}">${T.esc(NAME[id] || id)}</a>`).join('')}</div>
     <div class="panelbox lay">${P.svg({ labels, k: kpos, display: 'Macro 1–8' })}</div>
     <div class="kgrid">${l.knobs.map(knobCard).join('')}</div>
     <div class="dt-grid">
