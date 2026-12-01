@@ -142,5 +142,5 @@ registerDevice({
     { name: 'Creeping Feedback', use: 'нарастающий звон', vals: [['Drive', '+5 dB'], ['Feedback', '64 %'], ['Output', '−5.6 dB']] },
   ],
   chain: 'Бас: EQ Eight → Roar → Auto Filter → Compressor (сайдчейн) → Utility (Bass Mono). Лид: EQ Eight → Roar → Chorus-Ensemble → Echo и Hybrid Reverb на Return. FX: Roar (Feedback) на Return → EQ Eight.',
-  src: [['Мануал Live 12: Roar', 'https://www.ableton.com/en/live-manual/12/live-audio-effect-reference/#roar'], ['Release notes Live 12', 'https://www.ableton.com/en/release-notes/live-12/'], ['The Producer School: Melodic Techno like Anyma', 'https://theproducerschool.com/blogs/featured-blogs/how-to-make-melodic-techno-like-anyma-2025']],
+  src: [['Мануал Live 12: Roar', 'https://www.ableton.com/en/live-manual/12/live-audio-effect-reference/#roar'], ['Release notes Live 12', 'https://www.ableton.com/en/release-notes/live-12/'], ['The Producer School: Melodic Techno', 'https://theproducerschool.com/blogs/featured-blogs/how-to-make-melodic-techno-like-anyma-2025']],
 });

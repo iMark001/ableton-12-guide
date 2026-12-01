@@ -48,9 +48,9 @@ const FF_REPL = 'не установлен — вместо него';
   }],
   ['lead', {
     make: [
-      { kind: 'serum', tool: 'Serum 2', title: '«Гейтованный» лид в духе Anyma', styles: ['melodic'],
+      { kind: 'serum', tool: 'Serum 2', title: '«Гейтованный» лид для melodic techno', styles: ['melodic'],
         params: [['OSC A / OSC B', 'пила UNISON 6 / пила UNISON 2'], ['LFO 1', 'ступенчатая форма ≈ 1/16 → LEVEL обоих осцилляторов — рубленый гейт'], ['LFO 2', '1 такт → тонкая подстройка: в середине такта «расстраивается»'], ['LFO 4', '→ Cutoff MG Low 12, медленный проход'], ['FX', 'Chorus → Delay → Reverb, затем EQ и лёгкий OTT ≈ 20%']],
-        why: 'Ритмичный гейт и плавающая подстройка — фирменная «живость» Afterlife.' },
+        why: 'Ритмичный гейт и плавающая подстройка — фирменная «живость» melodic techno.' },
       { kind: 'serum', tool: 'Serum 2', title: 'House / tech house хук', styles: ['house', 'techhouse'],
         params: [['OSC A', 'пила, UNISON 7, MODE Super, DETUNE 0.12–0.18'], ['OSC B', 'пила +12'], ['Filter', 'MG Low 12, Cutoff 2–4 kHz; ENV 2 → Cutoff, DEC 250–400 мс'], ['FX', 'Distortion Tube слегка'], ['Слой', 'копия мелодии на квинту (+7) выше']],
         why: 'Unison 7 — «магическое число» Serum: широко и плотно.' },
@@ -116,7 +116,7 @@ const FF_REPL = 'не установлен — вместо него';
   ['keys', {
     make: [
       { kind: 'serum', tool: 'Serum 2 (Multisample)', title: 'Пиано и электропиано', styles: ['house', 'garage', 'downtempo'],
-        params: [['Осциллятор', 'Multisample: Elec.Piano Suitcase, Elec.Piano Wurli, Baby Grand Piano, Upright Piano'], ['Filter', 'MG Low 12, Cutoff 3–6 kHz'], ['Приём Fred again..', 'срез верха + большой реверб — пиано становится текстурой']],
+        params: [['Осциллятор', 'Multisample: Elec.Piano Suitcase, Elec.Piano Wurli, Baby Grand Piano, Upright Piano'], ['Filter', 'MG Low 12, Cutoff 3–6 kHz'], ['Приём', 'срез верха + большой реверб — пиано становится текстурой']],
         why: 'Готовые клавиши прямо в Serum.' },
       { kind: 'serum', tool: 'Serum 2', title: 'Стэб-аккорд одной нотой', styles: ['house', 'techno', 'techhouse'],
         params: [['Осцилляторы', 'пила + меандр'], ['UNISON STACK', '«12+7 (1-3x)» — голоса раскладываются на октавы и квинту'], ['Filter', 'MG Low 18, Cutoff 1–2 kHz, ENV 2 DEC 150–250 мс'], ['ENV 1', 'DEC 200–400 мс, SUS минимум'], ['FX', 'Chorus → Reverb']],
@@ -177,7 +177,7 @@ const FF_REPL = 'не установлен — вместо него';
     { tool: 'Pro-Q 4', params: [['Low Cut', '80–120 Hz'], ['Dynamic Bell', '200–350 Hz, −2…−4 dB'], ['Spectral Bell', '2–5 kHz, −3…−6 dB'], ['Де-эссер', `dynamic Bell 5–8 kHz (Pro-DS ${FF_REPL})`]], why: 'Чистка, которая работает только когда нужно.' },
     { tool: `Compressor (Pro-C 2 ${FF_REPL})`, params: [['Ratio', '4:1'], ['Attack', '1–5 ms'], ['GR', '3–6 dB']], why: 'Ровный уровень.' },
     { tool: 'Saturn 2', params: [['Style', 'Gentle Saturation или Warm Tape'], ['Drive', '10–20%'], ['Mix', '20–40%']], why: 'Тепло.' },
-    { tool: `Echo + Hybrid Reverb (Timeless 3, Pro-R 2 ${FF_REPL})`, params: [['Echo', '1/4 или 1/8 с точкой, Ducking вкл'], ['Hybrid Reverb', 'plate, 1.5–3 s']], why: 'Пространство. Fred again..: автоматизируй посыл на реверб в концах фраз.' },
+    { tool: `Echo + Hybrid Reverb (Timeless 3, Pro-R 2 ${FF_REPL})`, params: [['Echo', '1/4 или 1/8 с точкой, Ducking вкл'], ['Hybrid Reverb', 'plate, 1.5–3 s']], why: 'Пространство. Автоматизируй посыл на реверб в концах фраз.' },
   ] }],
   ['mixbus', { ff: [
     { tool: 'Pro-Q 4', params: [['Low Cut', '100–150 Hz, если баса в группе нет'], ['Spectral-полоса', '1–4 kHz с external side chain от вокала'], ['Character', 'Subtle']], why: 'Музыка сама уступает голосу.' },

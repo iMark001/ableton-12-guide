@@ -146,7 +146,7 @@ const SC_HOW = 'Compressor на этой дорожке → раскрой се�
       organic: 'Мягче: в Echo включи Wobble и Noise (вкладка Character) — «плёночный» характер.',
       ambient: 'Без компрессии, длинный реверб, Spectral Time (Freezer).',
     },
-    src: [['The Producer School: melodic techno как Anyma', 'https://theproducerschool.com/blogs/featured-blogs/how-to-make-melodic-techno-like-anyma-2025']],
+    src: [['Статья: как делать melodic techno', 'https://theproducerschool.com/blogs/featured-blogs/how-to-make-melodic-techno-like-anyma-2025']],
   }],
   ['pad', {
     what: 'Фон из длинных аккордов: заполняет пространство и задаёт настроение. Не должен спорить с басом и вокалом.',
@@ -235,7 +235,7 @@ const SC_HOW = 'Compressor на этой дорожке → раскрой се�
     ],
     styles: {
       garage: 'Чопы транспонированы вверх (Transpose в Simpler), короткие, со свингом. Трюк reverse reverb: забаунсить хвост, развернуть, поставить перед фразой.',
-      house: 'Как у Fred again..: жёсткая компрессия чопов, лоу-фай текстуры, сильный сайдчейн.',
+      house: 'Жёсткая компрессия чопов, лоу-фай текстуры, сильный сайдчейн.',
       afro: 'Хоровые «вопрос — ответ», разведённые по панораме, комнатный реверб.',
       melodic: 'Огромный Hybrid Reverb (Shimmer).',
       techhouse: 'Короткие сухие хуки и дилей-«выбросы».',

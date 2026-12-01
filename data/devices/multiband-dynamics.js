@@ -77,7 +77,7 @@ registerDevice({
   styles: {
     techhouse: { note: 'Плотные лиды и барабаны.', set: [{ c: 'drywet', v: 35, w: 'Tech house: чуть больше OTT.', only: ['lead', 'drums'] }] },
     techno: { note: 'Агрессивнее.', set: [{ c: 'drywet', v: 40, w: 'Techno: больше OTT.', only: ['lead', 'drums'] }] },
-    melodic: { note: 'OTT на лидах и арпах — фирменная плотность Afterlife.', set: [{ c: 'drywet', v: 20, w: 'Melodic: ≈ 20% (как в разборах Anyma).', only: ['lead'] }] },
+    melodic: { note: 'OTT на лидах и арпах даёт плотность melodic techno.', set: [{ c: 'drywet', v: 20, w: 'Melodic: ≈ 20%.', only: ['lead'] }] },
     house: { note: 'Умеренно.', set: [{ c: 'drywet', v: 20, w: 'House: умеренно.', only: ['lead', 'drums'] }] },
     garage: { note: 'Чопы и органы с OTT звучат «современно».', set: [{ c: 'drywet', v: 25, w: 'Garage: на чопах и органах.', only: ['lead'] }] },
     afro: { note: 'Мягко: живые тембры.', set: [{ c: 'drywet', v: 12, w: 'Afro: едва-едва.', only: ['lead', 'drums'] }] },

@@ -123,5 +123,5 @@ registerDevice({
     { name: 'Vintage Boombox', use: 'лоу-фай «магнитофон»', vals: [['Routing', 'Convolution'], ['Vintage', 'максимум'], ['Stereo', '0 %'], ['Bass Mono', 'On']] },
   ],
   chain: 'Return: Hybrid Reverb (Dry/Wet 100 %, Bass Mono) → EQ Eight (Low Cut 200–400 Hz) → Compressor (сайдчейн от кика). Атмосфера: Hybrid Reverb (Shimmer или Tides, Freeze) → Auto Filter (Band-pass, медленный LFO).',
-  src: [['Мануал Live 12: Hybrid Reverb', 'https://www.ableton.com/en/live-manual/12/live-audio-effect-reference/#hybrid-reverb'], ['Producer School: melodic techno как у Anyma', 'https://theproducerschool.com/blogs/featured-blogs/how-to-make-melodic-techno-like-anyma-2025'], ['Audiotent: синт-арпеджио', 'https://www.audiotent.com/production-tips/mixing-choices-for-synth-arpeggios']],
+  src: [['Мануал Live 12: Hybrid Reverb', 'https://www.ableton.com/en/live-manual/12/live-audio-effect-reference/#hybrid-reverb'], ['Producer School: реверб в melodic techno', 'https://theproducerschool.com/blogs/featured-blogs/how-to-make-melodic-techno-like-anyma-2025'], ['Audiotent: синт-арпеджио', 'https://www.audiotent.com/production-tips/mixing-choices-for-synth-arpeggios']],
 });

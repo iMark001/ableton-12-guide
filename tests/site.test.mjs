@@ -60,3 +60,17 @@ test('тестовые страницы ведут только на тесто�
     }
   }
 });
+
+/* Имена артистов, лейблов и школ из исходников не выводим на сайт (кроме адресов ссылок-источников). */
+const ARTISTS = [/fred again/i, /anyma/i, /stussy/i, /afterlife/i, /tale of us/i, /bodzin/i, /bonobo/i, /burial/i, /portishead/i, /massive attack/i,
+  /black coffee/i, /kerri chandler/i, /villalobos/i, /basic channel/i, /production music live/i];
+test('в данных и скриптах сайта нет имён артистов', () => {
+  const files = [...walk('data', ['.js']), ...walk('js', ['.js'])];
+  const hits = [];
+  for (const f of files) {
+    /* без комментариев и адресов: там источники, на экран не выводятся */
+    const text = read(f).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/https?:\/\/\S+/g, '').replace(/'bass-stussy'/g, '');
+    for (const re of ARTISTS) if (re.test(text)) hits.push(`${f}: ${re}`);
+  }
+  assert.deepEqual(hits, []);
+});

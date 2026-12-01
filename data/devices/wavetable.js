@@ -7,7 +7,7 @@ registerDevice({
   what: 'Синтезатор на волновых таблицах. Таблица — это набор коротких волн, выстроенных по порядку; ручка Wave Position плавно «едет» по ним, и тембр меняется прямо во время ноты. Два таких осциллятора, саб-осциллятор, два аналоговых фильтра (срезают лишние частоты) и матрица модуляции, где огибающие (Envelope) и LFO (медленные колебания) двигают любую ручку.',
   when: [
     'Современный бас: Reese (расстроенные пилы), техно-бас с движением фильтра.',
-    'Лид и арпеджио в духе melodic techno (Anyma, Afterlife).',
+    'Лид и арпеджио в духе melodic techno.',
     'Пышный пэд, который сам меняет тембр за счёт Wave Position.',
     'Нужна ширина без эффектов: режимы Unison (Classic, Shimmer, Random Note…).',
     'Свои волны: перетащи любой WAV/AIFF на картинку таблицы.',
@@ -61,12 +61,12 @@ registerDevice({
       { c: 'sub', v: true, w: 'Чистый низ под рычащими пилами.' },
       { c: 'voice', v: 'Mono', w: 'Перекрывающиеся ноты дают «съезд» через Glide.' },
     ] },
-    lead: { label: 'Melodic-лид (Anyma)', note: 'Osc 1: Basic Shapes, пила. Osc 2: пила, Semi −24 (две октавы ниже). Unison Voices 2. Filter 1: Low-pass 24 dB. Matrix: Env 2 → Filter 1 Freq +30 %, LFO 1 → +10 %. Env 2: A 0 / D 600 ms / S 30 %. Poly Voices 8. По разбору Production Music Live.', set: [
+    lead: { label: 'Melodic-лид', note: 'Osc 1: Basic Shapes, пила. Osc 2: пила, Semi −24 (две октавы ниже). Unison Voices 2. Filter 1: Low-pass 24 dB. Matrix: Env 2 → Filter 1 Freq +30 %, LFO 1 → +10 %. Env 2: A 0 / D 600 ms / S 30 %. Poly Voices 8.', set: [
       { c: 'freq', v: 1500, w: 'Огибающая приоткрывает фильтр на каждой ноте.' },
       { c: 'res', v: 15, w: 'Мягкий акцент.' },
       { c: 'attack', v: 5, w: 'Чёткое вступление.' },
       { c: 'sustain', v: 0, w: 'Громкость держится; «жизнь» даёт фильтр.' },
-      { c: 'release', v: 600, w: 'Длинный хвост — эпичность Afterlife.' },
+      { c: 'release', v: 600, w: 'Длинный хвост — эпичность melodic techno.' },
       { c: 'unison', v: 'Random Note', w: 'Позиция и расстройка случайны на каждую ноту — живой лид.' },
       { c: 'voice', v: 'Poly', w: 'Хвосты нот перекрываются.' },
     ] },
@@ -120,5 +120,5 @@ registerDevice({
     { name: 'Glocken Pluck', use: 'плак (Guitar & Plucked)', vals: [['Frequency', '1.24 kHz'], ['Resonance', '31 %'], ['Amp', 'A 0 · D 142 ms · S −18.4 dB · R 600 ms']] },
   ],
   chain: 'Лид: Wavetable → EQ Eight (high-pass 150 Hz) → Multiband Dynamics (лёгкая OTT-компрессия, Dry/Wet ≈ 20 %) → Echo 1/8 с точкой (≈ 15 %), Send на Hybrid Reverb (Shimmer) и сайдчейн от кика. Пэд: Wavetable → EQ Eight (high-pass 150–200 Hz) → Hybrid Reverb → Compressor с сайдчейном (2–3 dB). Бас: Wavetable → Saturator → Compressor (сайдчейн) → Utility (Bass Mono).',
-  src: [['Мануал Live 12: Wavetable', 'https://www.ableton.com/en/live-manual/12/live-instrument-reference/#wavetable'], ['EDMProd: Ableton Wavetable guide', 'https://www.edmprod.com/ableton-wavetable/'], ['Production Music Live: лид в духе Anyma', 'https://www.productionmusiclive.com/blogs/news/1-2-6-consciousness-lead-like-anyma-in-wavetable-melodic-techno-sound-design-tutorial'], ['Блог Ableton: Pad It Out', 'https://www.ableton.com/en/blog/pad-it-out-10-ways-make-distinctive-pad-sounds/']],
+  src: [['Мануал Live 12: Wavetable', 'https://www.ableton.com/en/live-manual/12/live-instrument-reference/#wavetable'], ['EDMProd: Ableton Wavetable guide', 'https://www.edmprod.com/ableton-wavetable/'], ['Статья: melodic-лид в Wavetable', 'https://www.productionmusiclive.com/blogs/news/1-2-6-consciousness-lead-like-anyma-in-wavetable-melodic-techno-sound-design-tutorial'], ['Блог Ableton: Pad It Out', 'https://www.ableton.com/en/blog/pad-it-out-10-ways-make-distinctive-pad-sounds/']],
 });

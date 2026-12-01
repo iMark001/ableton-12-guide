@@ -7,7 +7,7 @@
     { kind: 'live', tool: 'Operator', device: 'operator', title: 'Чистый синус-саб', styles: ['techhouse', 'melodic', 'organic', 'downtempo', 'garage'],
       params: [['Osc A', 'Wave Sine, Coarse 1, Level 0 dB'], ['Osc B, C, D', 'выключены'], ['Огибающая Osc A', 'Attack 0–2 ms (щёлкает — 3–5), Sustain 0 dB, Release 30–60 ms'], ['Filter', 'выключен'], ['Voices', '1 (моно)'], ['Glide', '40–80 ms — только для слайдов (UK garage)']],
       midi: 'MIDI 28–40 (E0–E1). House и tech house: корень на шагах 3, 7, 11, 15 по 2 шага. Melodic, organic: длинные ноты по корням аккордов.',
-      why: 'Одна частота без обертонов не спорит с киком и не «разваливается» на клубной системе. Fred again.. описывает свой бас так же: синус с лёгким овердрайвом.' },
+      why: 'Одна частота без обертонов не спорит с киком и не «разваливается» на клубной системе. Синус с лёгким овердрайвом — проверенная классика.' },
     { kind: 'live', tool: 'Drift', device: 'drift', title: '«Слышимый» саб с обертоном', styles: ['house', 'afro', 'garage', 'organic'],
       params: [['Osc 1', 'Sine, Oct 0'], ['Osc 2', 'Triangle, Oct +1'], ['Mixer', 'Osc 2 на −12…−15 dB, Noise выкл'], ['Filter', 'Type I, Freq 250–400 Hz, Res 0–10%'], ['Env 1', 'A 0 / D 300 ms / S 80% / R 40 ms'], ['Global', 'Mode Mono, Drift 0–5%, Glide 0']],
       midi: 'Как у синус-саба: MIDI 28–40.',
@@ -35,7 +35,7 @@
       why: 'Синусы 1, 2, 4 звучат как регистры органа — «полый» тон 90-х, который режет микс и не забивает саб.' },
   ] }],
   ['lead', { make: [
-    { kind: 'live', tool: 'Wavetable', device: 'wavetable', title: 'Melodic Techno лид (Anyma / Afterlife)', styles: ['melodic'],
+    { kind: 'live', tool: 'Wavetable', device: 'wavetable', title: 'Melodic Techno лид', styles: ['melodic'],
       params: [['Osc 1', 'Basic Shapes, пила; Unison Random Note, 2 голоса'], ['Osc 2', 'пила, Semi −24 (две октавы ниже)'], ['Filter 1', 'Low-pass 24, 1.5 kHz, Res 15%'], ['Matrix', 'Env 2 → Filter 1 Freq +30%; LFO 1 → Freq +10%'], ['Env 2', 'A 0 / D 600 ms / S 30%'], ['Amp', 'A 5 ms / S 100% / R 600 ms'], ['Global', 'Poly, 8 голосов']],
       midi: 'MIDI 60–79, мотив из 3–5 нот минора на шагах 1, 4, 7, 11, 13 (по 2–3 шага). Двухтактная фраза, во втором такте меняется последняя нота.',
       why: 'Две пилы через две октавы — толщина без каши. Фильтр закрывается за 0.6 s, и каждая фраза «живёт».' },
@@ -134,6 +134,6 @@
     { kind: 'live', tool: 'Simpler (Classic, Loop)', device: 'simpler', title: 'Голосовая текстура (пэд из голоса)', styles: ['ambient', 'downtempo', 'melodic'],
       params: [['Simpler', 'Classic, Loop вкл, большой Fade'], ['Огибающая', 'Attack 400–800 ms, Release ≈ 2 s'], ['Transpose', '−12'], ['Warp', 'Complex Pro, кнопки ÷2 / ×2'], ['FX', 'Hybrid Reverb (Shimmer) → Echo (Noise и Wobble)']],
       midi: 'Длинные ноты по 2–4 такта по корням аккордов, MIDI 48–60.',
-      why: 'Голосовой «пэд» звучит человечнее синтетического — приём Fred again..' },
+      why: 'Голосовой «пэд» звучит человечнее синтетического.' },
   ] }],
 ].forEach(([id, d]) => partAdd(id, d));
