@@ -39,7 +39,7 @@ registerDevice({
     { name: 'Variation Mode', range: 'Trigger, 1/4, 1/8, 1/16, Auto', desc: 'Когда менять случайный размер сетки.' },
   ],
   presets: {
-    vocal: { label: 'Вокальные чопы: заикания', note: 'Значения из research B: Interval 1/4, Grid 1/16, Chance 30–50 %, режим Insert или Mix.', set: [
+    vocal: { label: 'Вокальные чопы: заикания', note: 'Значения: Interval 1/4, Grid 1/16, Chance 30–50 %, режим Insert или Mix.', set: [
       { c: 'interval', v: '1/4', w: 'Шанс на повтор — на каждой доле.' },
       { c: 'grid', v: '1/16', w: 'Кусочек в шестнадцатую — слог «заикается».' },
       { c: 'gate', v: 2, t: '2/16', w: 'Заикание короткое — восьмая.' },
@@ -89,7 +89,7 @@ registerDevice({
     melodic: { note: 'Повторы как часть перехода в дроп.', set: [{ c: 'decay', v: 50, w: 'Melodic: мягкое затухание.', only: ['fx', 'mixbus'] }] },
     afro: { note: 'Перкуссионные сбивки — редко.', set: [{ c: 'chance', v: 25, w: 'Afro: живой грув важнее.', only: ['drums', 'hats'] }, { c: 'notriplets', v: false, w: 'Триоли — естественны для полиритма.', only: ['drums', 'hats'] }] },
     organic: { note: 'Деликатно, как случайность.', set: [{ c: 'chance', v: 20, w: 'Organic: почти незаметно.', not: ['mixbus'] }] },
-    garage: { note: 'Заикания вокальных чопов (research B).', set: [{ c: 'chance', v: 50, w: 'Garage: верх диапазона 30–50 %.', only: ['vocal'] }, { c: 'mix', v: 'Mix', w: 'Оригинал + повторы — плотнее.', only: ['vocal'] }] },
+    garage: { note: 'Заикания вокальных чопов.', set: [{ c: 'chance', v: 50, w: 'Garage: верх диапазона 30–50 %.', only: ['vocal'] }, { c: 'mix', v: 'Mix', w: 'Оригинал + повторы — плотнее.', only: ['vocal'] }] },
     downtempo: { note: 'Глитч-текстуры.', set: [{ c: 'variation', v: 6, w: 'Downtempo: случайная сетка.', only: ['hats', 'fx'] }] },
     ambient: { note: 'Повторы как текстура на Return.', set: [{ c: 'decay', v: 70, w: 'Ambient: долгое затухание.', only: ['fx'] }, { c: 'chance', v: 30, w: 'Редко и неожиданно.', only: ['fx', 'vocal'] }] },
   },
@@ -111,6 +111,6 @@ registerDevice({
     { name: 'Repeight', use: 'частые повторы', vals: [['Interval', '1/16'], ['Chance', '41 %'], ['Mix', 'Mix'], ['Volume', '−0.6 dB']] },
     { name: 'Vocal Fun', use: 'заикания вокала', vals: [['Interval', '1/2'], ['Offset', '2/16'], ['Chance', '80 %'], ['Variation', '9'], ['Mix', 'Insert'], ['Volume', '+4.8 dB']] },
   ],
-  chain: 'Чопы: Simpler (Slicing) → EQ Eight → Auto Filter → Compressor → Beat Repeat (Insert) → Echo/Reverb на посыле (research B). Переход: Beat Repeat в рэке Instant Repeat на шине.',
+  chain: 'Чопы: Simpler (Slicing) → EQ Eight → Auto Filter → Compressor → Beat Repeat (Insert) → Echo/Reverb на посыле. Переход: Beat Repeat в рэке Instant Repeat на шине.',
   src: [['Мануал Live 12: Beat Repeat', 'https://www.ableton.com/en/live-manual/12/live-audio-effect-reference/#beat-repeat']],
 });

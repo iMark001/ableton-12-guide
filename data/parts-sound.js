@@ -18,7 +18,7 @@
       params: [['Osc 1 / Osc 2', 'Saw, Oct 0 / Sine, Oct −1 (саб-подложка)'], ['Mixer', 'Osc 2 на −6 dB'], ['Filter', 'Type II (24 dB), Freq 350 Hz, Res 15%, Key 0.50'], ['Модуляция LP', 'Env 2, Amount +35%'], ['Env 2', 'A 0 / D 150 ms / S 0% / R 50 ms'], ['Env 1', 'A 0 / D 220 ms / S 30% / R 40 ms'], ['Global', 'Mono, Glide 0, Drift 10–15%']],
       midi: 'MIDI 36–48 (C1–C2), ноты на шагах 3, 7, 11, 15 по 2 шага. Velocity 100 на 3 и 11, 90 на 7 и 15. Вариация: короткая нота +12 на шаге 16.',
       why: 'Бас звучит между киками, а не вместе с ними — отсюда «качель» house.' },
-    { kind: 'live', tool: 'Operator', device: 'operator', title: 'Роллинг-бас Tech House (FISHER, John Summit, Mau P)', styles: ['techhouse', 'house'],
+    { kind: 'live', tool: 'Operator', device: 'operator', title: 'Роллинг-бас Tech House', styles: ['techhouse', 'house'],
       params: [['Algorithm', 'B модулирует A, C и D выкл'], ['Osc A', 'Sine (жёстче — Saw D), Coarse 1, Level 0 dB'], ['Osc B', 'Sine, Coarse 1 (ярче — 2), Level −12…−8 dB'], ['Огибающая Osc B', 'A 0 / D 120 ms / Sustain −inf / R 30 ms — FM-«щелчок» только в атаке'], ['Огибающая Osc A', 'A 0 / D 250 ms / Sustain −6 dB / R 40 ms'], ['Filter', 'Low-pass 24, Circuit OSR, Freq 900 Hz, Res 15%'], ['Voices', '1']],
       midi: 'MIDI 33–45 (A0–A1). Корень на шагах 3, 7, 11, 15 длиной 1.5 шага (vel 110), «призраки» на 4 и 12 (vel 70–80), на 16 — квинта или октава. Свинг 56–58% через Groove Pool, кик не свингуй.',
       why: 'Короткая FM-атака даёт «укус» на 300–800 Hz — бас читается даже на телефоне, а низ ровный.' },

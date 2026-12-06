@@ -182,7 +182,7 @@ function render() {
     <div class="chips" id="chStyles"><button class="chip sm ${st.style ? '' : 'on'}" data-style="">Все стили</button>${styles}</div>
     <div class="progs">${progsMarkup()}</div>
     <div class="sec-h"><div><h2>Примеры партий на твою прогрессию</h2><p>Каждую партию можно послушать, скачать .mid и посмотреть рецепт звука для синтов Live, Serum 2 и Diva. Отметь «в микс» — и послушай всё вместе.</p></div>
-      <div class="ck-btns"><button class="btn pri" id="mixPlay">▶ Микс</button><button class="btn" id="mixStop">■</button><button class="btn" id="mixZip">⬇ Все отмеченные (ZIP)</button></div></div>
+      <div class="ck-btns"><button class="btn pri" id="mixPlay">▶ Микс</button><button class="btn" id="mixStop">■ Стоп</button><button class="btn" id="mixZip">⬇ Все отмеченные (ZIP)</button></div></div>
     <div class="parts" id="chParts">${partsMarkup()}</div>
     <div class="box how">
       <h3 class="bh">Как это сделать в Ableton</h3>

@@ -21,7 +21,7 @@ function fmt(ctl, v) {
   if (v === Infinity) return u === ':1' ? '∞ : 1' : '∞';
   switch (u) {
     case 'dB': return `${v === 0 ? '0.0' : sgn(v, 1)} dB`;
-    case 'dBi': return `${v === 0 ? '0' : sgn(v, 0)} dB`;
+    case 'dBi': return `${v === 0 ? '0' : sgn(-v, 0)} dB`; /* Range у Glue: в Live показан со знаком минус */
     case 'ms': return `${v < 1 ? v.toFixed(2) : v < 10 ? v.toFixed(1) : Math.round(v)} ms`;
     case 's': return `${v.toFixed(v < 10 ? 2 : 1)} s`;
     case ':1': return `${v < 10 ? +v.toFixed(2) : Math.round(v)} : 1`;

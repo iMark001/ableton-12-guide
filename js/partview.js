@@ -30,7 +30,7 @@ function recipeCard(r, base) {
 /* kinds: какие вкладки показывать; style: подсветить рецепты стиля */
 function makeMarkup(partId, { base = '', kinds = ['live', 'serum', 'diva', 'sample'], style = '' } = {}) {
   const g = guide()[partId];
-  if (!g || !g.make) return '<p class="muted">Рецепты для этой партии появятся скоро.</p>';
+  if (!g || !g.make || !g.make.length) return '<p class="muted">Здесь звук не создают, а обрабатывают готовый: смотри цепочку обработки.</p>';
   const list = g.make.filter(r => kinds.includes(r.kind)).sort((a, b) => (style ? (b.styles || []).includes(style) - (a.styles || []).includes(style) : 0));
   if (!list.length) return '<p class="muted">Нет рецептов этого типа.</p>';
   return `<div class="rcps">${list.map(r => recipeCard(r, base)).join('')}</div>`;

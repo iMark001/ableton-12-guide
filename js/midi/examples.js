@@ -27,7 +27,7 @@ function card(ex) {
     <h3>${U.esc(ex.title)}</h3>
     <p class="nx-meta"><span class="nx-sub">${U.esc(ex.sub)}</span> Тональность <b>${U.esc(kn.ableton)}</b> · ${ex.bpm} BPM · ${ex.bars} ${ex.bars === 1 ? 'такт' : ex.bars < 5 ? 'такта' : 'тактов'} · Загрузи: ${U.esc(ex.load)}</p>
     ${R.roll({ notes, bars: ex.bars, key: ex.key })}
-    <div class="row-btns"><button class="btn sm pri" data-act="play">▶ Слушать</button><button class="btn sm ghost" data-act="stop">■</button><button class="btn sm ghost" data-act="mid">⬇ .mid</button></div>
+    <div class="row-btns"><button class="btn sm pri" data-act="play">▶ Слушать</button><button class="btn sm ghost" data-act="stop">■ Стоп</button><button class="btn sm ghost" data-act="mid">⬇ .mid</button></div>
     <p class="nx-why"><b>Почему работает.</b> ${U.esc(ex.why)}</p>
     <p class="nx-var"><b>Вариант.</b> ${U.esc(ex.variation)}</p>
   </article>`;

@@ -40,7 +40,7 @@ registerDevice({
     { name: 'Direct, S.C.', range: '—', desc: 'Индикаторы уровня своей дорожки и внешнего сайдчейна.' },
   ],
   presets: {
-    duck: { label: 'Сайдчейн-качка от настоящего кика', icon: '🫁', note: 'На дорожке баса: Utility последним, Envelope Follower → Sidechain = кик → Map → Gain у Utility. Кик громче — Gain должен падать: если растёт, поменяй местами Min и Max и проверь на слух (research B отмечает это как непроверенное).', set: [
+    duck: { label: 'Сайдчейн-качка от настоящего кика', icon: '🫁', note: 'На дорожке баса: Utility последним, Envelope Follower → Sidechain = кик → Map → Gain у Utility. Кик громче — Gain должен падать: если растёт, поменяй местами Min и Max и проверь на слух (в источнике это не проверено).', set: [
       { c: 'sidechain', v: true, w: 'Слушаем дорожку кика.' },
       { c: 'scmix', v: 100, w: 'Только кик, без своего баса.' },
       { c: 'modmode', v: 'Remote Control', w: 'Gain полностью под огибающей, глубина — через Min/Max.' },

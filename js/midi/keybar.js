@@ -60,7 +60,7 @@ function render() {
   const key = U.state.key, n = names(key);
   const picker = U.keyPicker({ root: key.root, scale: key.scale, scales: [] }).replace('<div class="chips"></div>', '');
   host.innerHTML = `<section class="step s1">
-    <h2><span class="stepn">1</span>Тональность трека</h2>
+    <h2><span class="stepn">${U.esc(host.dataset.step || '1')}</span>Тональность трека</h2>
     ${picker}
     <div class="chips">${scaleChips(MAIN_SCALES, key.scale)}</div>
     <details class="kb-more" ${MORE_SCALES.includes(key.scale) ? 'open' : ''}><summary>ещё лады</summary><div class="chips">${scaleChips(MORE_SCALES, key.scale)}</div></details>

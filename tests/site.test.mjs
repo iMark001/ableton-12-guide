@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const MAX_LINES = 800;
@@ -65,7 +66,7 @@ test('тестовые страницы ведут только на тесто�
 
 /* Имена артистов, лейблов и школ из исходников не выводим на сайт (кроме адресов ссылок-источников). */
 const ARTISTS = [/fred again/i, /anyma/i, /stussy/i, /afterlife/i, /tale of us/i, /bodzin/i, /bonobo/i, /burial/i, /portishead/i, /massive attack/i,
-  /black coffee/i, /kerri chandler/i, /villalobos/i, /basic channel/i, /production music live/i];
+  /black coffee/i, /kerri chandler/i, /villalobos/i, /basic channel/i, /production music live/i, /fisher/i, /john summit/i, /mau p\b/i];
 test('в данных и скриптах сайта нет имён артистов', () => {
   const files = [...walk('data', ['.js']), ...walk('js', ['.js'])];
   const hits = [];
@@ -75,4 +76,34 @@ test('в данных и скриптах сайта нет имён артис�
     for (const re of ARTISTS) if (re.test(text)) hits.push(`${f}: ${re}`);
   }
   assert.deepEqual(hits, []);
+});
+
+/* Служебные пометки исследований («research A», «(research B)») не выводим на экран: только в комментариях. */
+test('в данных сайта нет служебных пометок research', () => {
+  const files = [...walk('data', ['.js']), ...walk('js', ['.js'])];
+  const hits = [];
+  for (const f of files) {
+    const text = read(f).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/https?:\/\/\S+/g, '');
+    if (/research\s*[AB]\b|исследовани[ея]\s*[AB]\b/i.test(text)) hits.push(f);
+  }
+  assert.deepEqual(hits, []);
+});
+
+/* Громкость жанра в «По партиям» и в Limiter совпадает: одни и те же числа LUFS. */
+test('цифры LUFS по стилям одинаковые в По партиям и в Limiter', () => {
+  const lufs = t => (String(t).match(/−\d+(?:…−\d+)?\s*LUFS/g) || [])[0] || '';
+  const ctx = { window: {} };
+  ctx.window.window = ctx.window;
+  vm.createContext(ctx);
+  for (const f of ['data/core.js', 'data/parts.js', 'data/parts-mix.js']) vm.runInContext(read(f), ctx);
+  const master = vm.runInContext('PART_GUIDE.master', ctx);
+  ctx.registerDevice = d => { ctx.__lim = d; };
+  vm.runInContext(read('data/devices/limiter.js'), ctx);
+  const lim = ctx.__lim;
+  const diff = [];
+  for (const [sid, txt] of Object.entries(master.styles)) {
+    const a = lufs(typeof txt === 'string' ? txt : txt.note), b = lufs(lim.styles[sid] && lim.styles[sid].note);
+    if (a.replace(/\s+/g, ' ') !== b.replace(/\s+/g, ' ')) diff.push(`${sid}: «${a}» / «${b}»`);
+  }
+  assert.deepEqual(diff, []);
 });

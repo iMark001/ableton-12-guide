@@ -41,7 +41,7 @@ registerDevice({
     { name: 'Use Current Scale', range: 'On / Off', desc: 'Настройка по ладу клипа: Note и Pitch считаются в ступенях.' },
   ],
   presets: {
-    hats: { label: 'Перкуссия в тональности (Afro / Organic)', note: 'Pitch у II–V: +7 и +12 — квинта и октава, нейтрально к мажору и минору. Приём из research B для маримбо-подобной перкуссии.', set: [
+    hats: { label: 'Перкуссия в тональности (Afro / Organic)', note: 'Pitch у II–V: +7 и +12 — квинта и октава, нейтрально к мажору и минору. Приём для маримбо-подобной перкуссии.', set: [
       { c: 'note', v: 48, t: 'C2', w: 'Поставь тонику трека (здесь C2).' },
       { c: 'mode', v: 'A', w: 'Естественный, «деревянный» резонанс.' },
       { c: 'decay', v: 40, w: 'Короткий звон — перкуссия остаётся ударной.' },
@@ -93,8 +93,8 @@ registerDevice({
     techhouse: { note: 'Коротко и сухо.', set: [{ c: 'decay', v: 30, w: 'Tech house: короткий звон, грув не размывается.', only: ['hats', 'drums', 'pluck'] }] },
     techno: { note: 'Металлический гул из лупа.', set: [{ c: 'mode', v: 'B', w: 'Techno: режим B на низкой ноте — тёмный металл.', only: ['drums', 'fx'] }, { c: 'note', v: 36, t: 'C1', w: 'Ниже — мрачнее.', only: ['drums', 'fx'] }] },
     melodic: { note: 'Аккорд-дрон в брейке.', set: [{ c: 'decay', v: 90, w: 'Melodic: длинные хвосты.', only: ['drums', 'fx', 'pluck'] }] },
-    afro: { note: 'Главный стиль для приёма: настроенная перкуссия (research B).', set: [{ c: 'decay', v: 35, w: 'Afro: короткий, «деревянный» звон.', only: ['hats', 'drums'] }, { c: 'drywet', v: 45, w: 'Тон слышен, удары живые.', only: ['hats', 'drums'] }] },
-    organic: { note: 'Маримба и калимба из перкуссии (research B).', set: [{ c: 'color', v: 55, w: 'Organic: мягче и теплее.' }] },
+    afro: { note: 'Главный стиль для приёма: настроенная перкуссия.', set: [{ c: 'decay', v: 35, w: 'Afro: короткий, «деревянный» звон.', only: ['hats', 'drums'] }, { c: 'drywet', v: 45, w: 'Тон слышен, удары живые.', only: ['hats', 'drums'] }] },
+    organic: { note: 'Маримба и калимба из перкуссии.', set: [{ c: 'color', v: 55, w: 'Organic: мягче и теплее.' }] },
     garage: { note: 'Короткие тональные акценты.', set: [{ c: 'decay', v: 30, w: 'Garage: коротко под свинг.', not: ['fx'] }] },
     downtempo: { note: 'Тональные текстуры из лупов.', set: [{ c: 'decay', v: 70, w: 'Downtempo: длиннее хвост.', not: ['vocal'] }] },
     ambient: { note: 'Дрон из шума — основа текстуры.', set: [{ c: 'decay', v: 100, w: 'Ambient: максимальный звон.' }, { c: 'drywet', v: 80, w: 'Почти только резонанс.', not: ['fx'] }] },

@@ -6,8 +6,9 @@
 .mhero p{color:#c9c7d6;font-size:17px}
 
 /* вкладки */
-.tabs{position:sticky;top:64px;z-index:15;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 24px;margin:0 -24px 22px;background:rgba(10,10,15,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.tabs::-webkit-scrollbar{display:none}
+.tabs{position:sticky;top:var(--toph,64px);z-index:15;display:flex;flex-wrap:wrap;gap:6px;padding:10px 24px;margin:0 -24px 22px;background:rgba(10,10,15,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+/* на телефоне вкладки в несколько рядов, поэтому без прилипания к верху */
+@media (max-width:760px){.tabs{position:static}}
 .tabs button{flex:none;display:inline-flex;gap:8px;align-items:center;padding:10px 16px;border-radius:999px;color:var(--mut);font-weight:700;font-size:14px;border:1px solid transparent;transition:.25s}
 .tabs button:hover{color:var(--txt);background:rgba(255,255,255,.06)}
 .tabs button.on{color:#14110a;background:var(--acc);box-shadow:0 8px 26px -8px var(--acc)}

@@ -20,7 +20,7 @@ function mount(host, { mode = 'record' } = {}) {
     ? `<button class="lbtn armb" data-act="arm" title="Automation Arm">⤴ Automation Arm</button><button class="lbtn recb" data-act="rec" title="Arrangement Record">● Запись</button><button class="lbtn reb" data-act="reenable" title="Re-Enable Automation">↺ Re-Enable Automation</button>`
     : `<button class="lbtn" data-act="draw" title="Draw Mode (B)">✏️ Карандаш (B)</button><button class="lbtn" data-act="simplify">Simplify Envelope</button>`;
   host.innerHTML = `<div class="alane">
-    <div class="abar"><button class="lbtn playb" data-act="play" title="Play / Stop">▶ Play</button>${tools}<button class="lbtn" data-act="clear">Очистить</button>
+    <div class="abar"><button class="lbtn playb" data-act="play" title="Слушать / Стоп">▶ Слушать</button>${tools}<button class="lbtn" data-act="clear">Очистить</button>
       <label class="tgl"><input type="checkbox" data-act="sound" checked> звук</label></div>
     <div class="arow">
       <div class="aknob" tabindex="0" role="slider" aria-label="Freq" aria-valuemin="0" aria-valuemax="100">
@@ -65,7 +65,7 @@ function mount(host, { mode = 'record' } = {}) {
       btn.classList.toggle('on', (k === 'play' && st.playing) || (k === 'rec' && st.rec) || (k === 'arm' && st.arm) || (k === 'draw' && st.draw));
       btn.classList.toggle('lit', k === 'reenable' && st.overridden);
     });
-    $('.playb').textContent = st.playing ? '■ Stop' : '▶ Play';
+    $('.playb').textContent = st.playing ? '■ Стоп' : '▶ Слушать';
     $('.ahint').textContent = hint();
     if (audio) audio.f.frequency.setTargetAtTime(hz(v), audio.ctx.currentTime, 0.03);
   }

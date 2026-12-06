@@ -72,7 +72,7 @@ registerDevice({
       { c: 'decay', v: 60000, w: 'Сэмпл звучит до конца…' },
       { c: 'release', v: 95, w: '…а при отпускании коротко затухает.' },
       { c: 'filtertype', v: 'High-pass', w: 'Чистим низ хэтов.' },
-      { c: 'freq', v: 400, w: 'Хэты 300–500 Hz по research B.' },
+      { c: 'freq', v: 400, w: 'Хэты 300–500 Hz.' },
     ] },
     pad: { label: 'Пэд с фильтр-свипом', icon: '🌫️', note: 'Ориентир — заводской Slow Pad with Filter Sweep Template: Attack ≈ 2 s, Release ≈ 5.9 s, Frequency 866 Hz, F. Env Amount −72 (атака огибающей фильтра 3.3 s).', set: [
       { c: 'attack', v: 2000, w: 'Медленное вплывание.' },

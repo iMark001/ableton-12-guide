@@ -74,7 +74,7 @@ function renderList() {
     const items = CATALOG.filter(d => d.group === g.id && matches(d));
     if (!items.length) return '';
     return `<section class="grp" id="g-${g.id}" style="--gc:${g.color}">
-      <div class="sec-h"><div><h2><span class="gi">${g.icon}</span>${esc(g.name)}</h2><p>Партия ${G[g.id].n} · ${items.length} ${items.length === 1 ? 'устройство' : items.length < 5 ? 'устройства' : 'устройств'}</p></div></div>
+      <div class="sec-h"><div><h2><span class="gi">${g.icon}</span>${esc(g.name)}</h2><p>${items.length} ${items.length === 1 ? 'устройство' : items.length < 5 ? 'устройства' : 'устройств'}</p></div></div>
       <div class="dgrid">${items.map((d, i) => `<a class="dcard ${d.ready ? 'ready' : ''} ${inReview(d.id) ? 'review' : ''}" href="#d-${d.id}" style="animation-delay:${i * 35}ms">
         <div class="dh"><b>${esc(d.name)}</b><span class="go">→</span></div><p>${esc(d.tagline)}</p><div class="bdg">${badges(d)}</div></a>`).join('')}</div></section>`;
   }).join('');

@@ -46,13 +46,13 @@ registerDevice({
     { name: 'Input Send', range: '−inf…0 dB', desc: 'Уровень входа в устройство.' },
   ],
   presets: {
-    pad: { label: 'Пэд → бесконечное облако (Freezer)', note: 'Нажимай Freeze на нужном аккорде — он будет звучать, пока не выключишь. Приём для ambient и downtempo (research B).', set: [
+    pad: { label: 'Пэд → бесконечное облако (Freezer)', note: 'Нажимай Freeze на нужном аккорде — он будет звучать, пока не выключишь. Приём для ambient и downtempo.', set: [
       { c: 'freezer', v: true, w: 'Работает «морозилка».' },
       { c: 'freezemode', v: 'Manual', w: 'Сам выбираешь момент кнопкой Freeze.' },
       { c: 'delay', v: false, w: 'Дилей не нужен — только тянущийся звук.' },
       { c: 'drywet', v: 50, w: 'Замороженный слой под живым пэдом.' },
     ] },
-    fx: { label: 'Атмосфера: Freezer + Delay с Shift', note: 'Связка из research B для FX: заморозка кормит дилей, повторы уплывают по частоте. Ориентир — заводской Pitch Trails.', set: [
+    fx: { label: 'Атмосфера: Freezer + Delay с Shift', note: 'Связка для FX: заморозка кормит дилей, повторы уплывают по частоте. Ориентир — заводской Pitch Trails.', set: [
       { c: 'freezer', v: true, w: 'Звук замораживается…' },
       { c: 'freezemode', v: 'Retrigger', w: '…автоматически, без нажатий.' },
       { c: 'retrig', v: 'Onsets', w: 'Новая заморозка на каждом ударе входящего звука.' },
@@ -96,8 +96,8 @@ registerDevice({
     afro: { note: 'Ритмичная заморозка перкуссии — мягко.', set: [{ c: 'drywet', v: 25, w: 'Afro: живая перкуссия главнее.', only: ['drums', 'vocal'] }] },
     organic: { note: 'Тёплые облака из живых записей.', set: [{ c: 'shift', v: 0, w: 'Organic: без металла, только тянущийся звук.', only: ['fx', 'lead'] }] },
     garage: { note: 'Короткие заморозки слогов в чопах.', set: [{ c: 'time', v: 220, w: '≈ 1/8 при 136 BPM.', only: ['vocal', 'lead'] }, { c: 'feedback', v: 30, w: 'Пара повторов, не каша.', only: ['vocal', 'lead'] }] },
-    downtempo: { note: 'Freezer на пэдах — по рецепту research B.', set: [{ c: 'drywet', v: 60, w: 'Downtempo: больше облака.', only: ['pad', 'fx'] }] },
-    ambient: { note: 'Атмосфера — это и есть музыка: Freezer + Delay с Shift (research B).', set: [{ c: 'drywet', v: 80, w: 'Ambient: почти только обработка.' }, { c: 'feedback', v: 80, w: 'Длинные хвосты.', only: ['fx', 'lead', 'vocal'] }] },
+    downtempo: { note: 'Freezer на пэдах.', set: [{ c: 'drywet', v: 60, w: 'Downtempo: больше облака.', only: ['pad', 'fx'] }] },
+    ambient: { note: 'Атмосфера — это и есть музыка: Freezer + Delay с Shift.', set: [{ c: 'drywet', v: 80, w: 'Ambient: почти только обработка.' }, { c: 'feedback', v: 80, w: 'Длинные хвосты.', only: ['fx', 'lead', 'vocal'] }] },
   },
   hacks: [
     { h: 'Freeze на MIDI-кнопке', t: 'Включи MIDI Map (Cmd+M), кликни Freeze и нажми кнопку на контроллере — заморозка «живьём» в переходах.' },

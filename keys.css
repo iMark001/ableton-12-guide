@@ -63,6 +63,12 @@
   .ans{padding:12px 14px}
   .tabs.big button{padding:12px 14px;font-size:14px}
 }
+/* телефон: вкладки компактнее, чтобы все были видны в 3–4 ряда */
+@media (max-width:560px){
+  .tabs.big{gap:5px}
+  .tabs.big button{padding:8px 11px;font-size:13px;gap:6px}
+  .tabs-sep{flex-basis:100%;border-left:0;padding:4px 2px 0;margin-left:0}
+}
 
 /* сетка «как в Live со Scale и Fold» */
 .g-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#1b1b22;margin:12px 0 6px}
@@ -100,6 +106,8 @@
 
 /* обучалка */
 body[data-tab="course"] #keybar,body[data-tab="course"] .s2-h{display:none}
+body[data-tab="chords"] #keybar,body[data-tab="detect"] #keybar,body[data-tab="clock"] #keybar,body[data-tab="melody"] #keybar{display:none}
+body[data-tab] .s2-h.q-h{display:flex}
 .cs-chs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .cs-ch{padding:8px 14px;border-radius:12px;border:1px solid var(--line);font-weight:800;font-size:14px;color:var(--mut)}
 .cs-ch.on{background:rgba(255,201,60,.14);color:var(--acc);border-color:rgba(255,201,60,.5)}

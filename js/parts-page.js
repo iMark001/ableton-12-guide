@@ -6,10 +6,20 @@ const ORDER = ['kick', 'clap', 'hats', 'drums', 'sub', 'bass', 'pad', 'lead', 'p
 const st = { style: '', kind: 'all' };
 const meta = id => ({ ...(INSTRUMENTS[id] || {}), ...(PV.guide()[id] || {}) });
 
+/* русские окончания: 1 рецепт, 2 рецепта, 5 рецептов */
+const plural = (n, one, few, many) => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many; };
+function tileLabel(g) {
+  if (!g) return 'скоро';
+  const make = (g.make || []).length, chain = (g.chain || []).length;
+  const out = [];
+  if (make) out.push(`${make} ${plural(make, 'рецепт', 'рецепта', 'рецептов')}`);
+  if (chain) out.push(`цепочка из ${chain} ${plural(chain, 'устройства', 'устройств', 'устройств')}`);
+  return out.join(' · ') || 'скоро';
+}
 function tiles() {
   return `<div class="ptiles">${ORDER.map((id, i) => {
     const m = meta(id), g = PV.guide()[id];
-    const n = g ? `${(g.make || []).length} рецептов · ${(g.chain || []).length} шагов обработки` : 'скоро';
+    const n = tileLabel(g);
     return `<a class="ptile" href="#p-${id}" style="animation-delay:${i * 30}ms"><span class="pi">${m.icon || '🎛️'}</span><b>${esc(m.name || id)}</b><small>${n}</small></a>`;
   }).join('')}</div>`;
 }
@@ -29,8 +39,8 @@ function page(app, id) {
       <div class="links"><a class="btn" href="midi.html#chords">🎹 MIDI-примеры партий</a></div></div></section>
     ${g ? `
     <div class="chips pstyles"><button class="chip sm ${st.style ? '' : 'on'}" data-ps="">Все стили</button>${styleChips}</div>
-    <div class="sec-h"><div><h2>Чем сделать звук</h2><p>Стоковые инструменты Live 12 и твои Serum 2 и Diva. Значения — стартовые точки, доводи на слух.</p></div><div class="seg sm" id="pkind">${kindChips}</div></div>
-    ${PV.makeMarkup(id, { kinds, style: st.style })}
+    ${(g.make || []).length ? `<div class="sec-h"><div><h2>Чем сделать звук</h2><p>Стоковые инструменты Live 12 и твои Serum 2 и Diva. Значения — стартовые точки, доводи на слух.</p></div><div class="seg sm" id="pkind">${kindChips}</div></div>
+    ${PV.makeMarkup(id, { kinds, style: st.style })}` : ''}
     ${(g.chain || []).length ? `<div class="sec-h"><div><h2>Чем обработать — стоковые устройства Live</h2><p>Цепочка по порядку. Нажми на устройство — откроется его разбор.</p></div></div>${PV.chainMarkup(id, { which: 'chain' })}` : ''}
     ${(g.ff || []).length ? `<div class="sec-h"><div><h2>То же на FabFilter</h2><p>Если хочется точнее и нагляднее — замена стоковых устройств.</p></div></div>${PV.chainMarkup(id, { which: 'ff' })}` : ''}
     ${g.sidechain ? `<div class="box sc"><h3 class="bh">🔗 Сайдчейн</h3><p>${esc(g.sidechain)}</p></div>` : ''}

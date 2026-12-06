@@ -87,7 +87,7 @@ function render() {
       sub: `В Live: Scale → Root Note <b>${U.esc(gn.root)}</b>, Scale <b>${U.esc(gn.scale)}</b>, затем кнопка <b>Scale</b> в заголовке пиано-ролла (клавиша <b>G</b>) — останутся только эти строки. ★ — главная нота трека (${U.esc(n.root)}).`,
       keys: `${G.grid({ key: gk, home: key.root, notes: cur.notes, steps: cur.steps, lo, hi, cellW })}
         <p class="muted small">Нажми на клетку — поставишь или уберёшь ноту. Нажми на название строки — услышишь ноту.</p>`,
-      btns: `<button class="btn sm pri" data-act="play">▶ Слушать</button><button class="btn sm ghost" data-act="stop">■</button>
+      btns: `<button class="btn sm pri" data-act="play">▶ Слушать</button><button class="btn sm ghost" data-act="stop">■ Стоп</button>
         <button class="btn sm ghost" data-act="mid">⬇ .mid</button><button class="btn sm ghost" data-act="clear">Очистить</button>
         ${st.edit ? '<button class="btn sm ghost" data-act="reset">Вернуть пример</button>' : ''}`,
       more: moreBlock(part, key, cur),

@@ -1,6 +1,6 @@
 :root{
   --bg:#0a0a0f; --bg2:#12121a; --card:#16161f; --line:rgba(255,255,255,.08);
-  --txt:#ecebf3; --mut:#9a98ab; --dim:#6b6980;
+  --txt:#ecebf3; --mut:#9a98ab; --dim:#8a889c;
   --amber:#ffc93c; --amber2:#ff8a1f; --accent:#ffc93c; --violet:#a78bfa; --pc:#ffc93c;
   --r:18px; --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.34,1.56,.64,1);
 }
@@ -332,10 +332,17 @@ table.prm td:nth-child(2){color:var(--txt);white-space:normal}
 .dhero .bdg{margin-bottom:10px}
 .badge.review{background:#ff4d6d;color:#fff}
 .dcard.review{outline:2px dashed #ff4d6d;outline-offset:2px}
-/* меню на 4 пункта: на телефоне логотип — только кружок, меню прокручивается */
+/* меню на 5 пунктов: до 760 px логотип — только кружок, пункты компактнее в один ряд;
+   на телефоне (до 560 px) пункты переносятся во второй ряд, ничего не уходит за край */
+:root{--toph:64px}
+@media (max-width:760px){
+  header.top .wrap{gap:8px}
+  .logo{font-size:0;gap:0;flex:none}
+  .top nav{gap:2px;min-width:0}
+  .top nav a{padding:7px 9px;font-size:13px;white-space:nowrap}
+}
 @media (max-width:560px){
-  .top .wrap{gap:8px}
-  .logo{font-size:0;gap:0}
-  .top nav{overflow-x:auto;scrollbar-width:none;min-width:0}
-  .top nav::-webkit-scrollbar{display:none}
+  :root{--toph:82px}
+  header.top .wrap{height:auto;min-height:64px;padding-top:6px;padding-bottom:6px}
+  .top nav{flex-wrap:wrap;justify-content:flex-end;row-gap:2px}
 }

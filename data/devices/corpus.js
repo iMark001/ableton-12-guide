@@ -46,7 +46,7 @@ registerDevice({
     { name: 'Off Decay, PB Range', range: 'Off Decay 0…100 %, PB 0…24 st', desc: 'Off Decay — отпускание ноты глушит резонанс (100 % — сразу). PB Range — диапазон Pitch Bend.' },
   ],
   presets: {
-    hats: { label: 'Перкуссия в тональности (маримба)', note: 'Раскрой Sidechain, выбери MIDI-дорожку с нотами тональности и включи Frequency. Приём research B для Afro / Organic.', set: [
+    hats: { label: 'Перкуссия в тональности (маримба)', note: 'Раскрой Sidechain, выбери MIDI-дорожку с нотами тональности и включи Frequency. Приём для Afro / Organic.', set: [
       { c: 'type', v: 'Marimba', w: 'Тон настоящей маримбы.' },
       { c: 'midifreq', v: true, w: 'Высота — из нот MIDI-дорожки.' },
       { c: 'decay', v: 30, w: 'Короткий «деревянный» отзвук.' },
@@ -104,8 +104,8 @@ registerDevice({
     techhouse: { note: 'Короткий резонанс — панч без хвоста.', set: [{ c: 'decay', v: 30, w: 'Tech house: короче.', only: ['kick', 'clap', 'hats'] }] },
     techno: { note: 'Металл и индастриал.', set: [{ c: 'material', v: 80, w: 'Techno: металлический звон.', only: ['clap', 'drums', 'hats'] }, { c: 'type', v: 'Plate', w: 'Пластина — жёсткий металл.', only: ['drums'] }] },
     melodic: { note: 'Тональные хвосты в брейках.', set: [{ c: 'decay', v: 70, w: 'Melodic: длиннее звон.', only: ['hats', 'fx', 'drums'] }] },
-    afro: { note: 'Главный стиль: настроенная перкуссия (research B).', set: [{ c: 'decay', v: 25, w: 'Afro: короткий деревянный звон.', only: ['hats'] }, { c: 'material', v: -60, w: 'Тёплое дерево.', only: ['hats', 'clap'] }] },
-    organic: { note: 'Маримба и калимба из перкуссии (research B).', set: [{ c: 'type', v: 'Beam', w: 'Organic: балка звучит ближе к калимбе.', only: ['hats'] }, { c: 'material', v: -50, w: 'Тёплое дерево.', only: ['hats', 'clap'] }] },
+    afro: { note: 'Главный стиль: настроенная перкуссия.', set: [{ c: 'decay', v: 25, w: 'Afro: короткий деревянный звон.', only: ['hats'] }, { c: 'material', v: -60, w: 'Тёплое дерево.', only: ['hats', 'clap'] }] },
+    organic: { note: 'Маримба и калимба из перкуссии.', set: [{ c: 'type', v: 'Beam', w: 'Organic: балка звучит ближе к калимбе.', only: ['hats'] }, { c: 'material', v: -50, w: 'Тёплое дерево.', only: ['hats', 'clap'] }] },
     garage: { note: 'Звонкий короткий клэп.', set: [{ c: 'decay', v: 35, w: 'Garage: коротко под свинг.', only: ['clap', 'hats'] }] },
     downtempo: { note: 'Тембры «предметов» — фактура вместо синтов.', set: [{ c: 'decay', v: 65, w: 'Downtempo: длиннее и мягче.', not: ['kick'] }] },
     ambient: { note: 'Резонансы как текстура.', set: [{ c: 'decay', v: 85, w: 'Ambient: долгий звон.', not: ['kick'] }, { c: 'width', v: 100, w: 'Максимально широко.', not: ['kick', 'bass'] }] },

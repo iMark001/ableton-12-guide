@@ -50,7 +50,7 @@ registerDevice({
     { name: 'Pitch Bend', range: '±5 st', desc: 'Чувствительность к колесу высоты.' },
   ],
   presets: {
-    chops: { label: 'Вокальные чопы (Slicing)', icon: '✂️', note: 'Рецепт research A (9.1): акапелла 4–8 тактов, Sensitivity 50–70 %, режим Warp Complex Pro, немного Fade In/Out против щелчков. Куски раскладываются от C1 (MIDI 36) вверх.', set: [
+    chops: { label: 'Вокальные чопы (Slicing)', icon: '✂️', note: 'Рецепт: акапелла 4–8 тактов, Sensitivity 50–70 %, режим Warp Complex Pro, немного Fade In/Out против щелчков. Куски раскладываются от C1 (MIDI 36) вверх.', set: [
       { c: 'mode', v: 'Slicing', w: 'Акапелла режется на слоги по клавишам.' },
       { c: 'sliceby', v: 'Transient', w: 'Режем по началу слогов (до 64 кусков).' },
       { c: 'playback', v: 'Mono', w: 'Новый слог обрывает старый — чёткий «рубленый» ритм.' },
@@ -60,7 +60,7 @@ registerDevice({
       { c: 'filtertype', v: 'High-pass', w: 'Вокал «отходит» за барабаны.' },
       { c: 'freq', v: 250, w: 'Срез около 200–300 Hz.' },
     ] },
-    vstab: { label: 'Мелодический вокал-стэб', icon: '🗣️', note: 'Рецепт research A (9.2): вырежи один слог (Start/Length), после Simpler поставь MIDI-эффект Chord (+3 и +7 — минор). Glide/Portamento 40–60 ms, Voices 6. Сдвиг больше ±5–7 полутонов даёт «бурундука».', set: [
+    vstab: { label: 'Мелодический вокал-стэб', icon: '🗣️', note: 'Рецепт: вырежи один слог (Start/Length), после Simpler поставь MIDI-эффект Chord (+3 и +7 — минор). Glide/Portamento 40–60 ms, Voices 6. Сдвиг больше ±5–7 полутонов даёт «бурундука».', set: [
       { c: 'mode', v: 'Classic', w: 'Слог играется как нота инструмента.' },
       { c: 'loop', v: false, w: 'Слог звучит один раз.' },
       { c: 'warp', v: true, w: 'Complex Pro — длина слога не меняется от высоты.' },
@@ -70,7 +70,7 @@ registerDevice({
       { c: 'release', v: 150, w: 'Аккуратный хвост.' },
       { c: 'transpose', v: 0, w: 'Исходная высота на C3; мелодию играй нотами MIDI 60–72.' },
     ] },
-    texture: { label: 'Голосовая текстура / пэд из звука', icon: '🌫️', note: 'Рецепт research A (9.3): Loop с большим Fade, Warp Complex Pro, ÷2 / ×2 для скорости. Длинные ноты по 2–4 такта по корням аккордов (MIDI 48–60).', set: [
+    texture: { label: 'Голосовая текстура / пэд из звука', icon: '🌫️', note: 'Рецепт: Loop с большим Fade, Warp Complex Pro, ÷2 / ×2 для скорости. Длинные ноты по 2–4 такта по корням аккордов (MIDI 48–60).', set: [
       { c: 'mode', v: 'Classic', w: 'Тянущийся инструмент.' },
       { c: 'loop', v: true, w: 'Звук держится, пока нажата нота.' },
       { c: 'warp', v: true, w: 'Скорость не зависит от ноты.' },
@@ -81,7 +81,7 @@ registerDevice({
       { c: 'filtertype', v: 'Low-pass', w: 'Убираем резкость голоса.' },
       { c: 'freq', v: 4000, w: 'Мягкий верх.' },
     ] },
-    drumloop: { label: 'Нарезка барабанного лупа', icon: '🥁', note: 'Мануал: режим Slicing идеален для брейков. Beat с Division 1/8 даёт ровную сетку (research A). Потом можно Slice to Drum Rack.', set: [
+    drumloop: { label: 'Нарезка барабанного лупа', icon: '🥁', note: 'Мануал: режим Slicing идеален для брейков. Beat с Division 1/8 даёт ровную сетку. Потом можно Slice to Drum Rack.', set: [
       { c: 'mode', v: 'Slicing', w: 'Каждый удар — на своей клавише.' },
       { c: 'sliceby', v: 'Beat', w: 'Ровная сетка по долям.' },
       { c: 'playback', v: 'Mono', w: 'Чёткие удары без наслоений.' },
@@ -89,7 +89,7 @@ registerDevice({
       { c: 'attack', v: 0.1, w: 'Удар целиком.' },
       { c: 'release', v: 60, w: 'Без щелчков на обрыве.' },
     ] },
-    oneshot: { label: 'Одиночный удар / FX (One-Shot)', icon: '💥', note: 'One-Shot: моно, без петли, Trigger — играет до конца. Подстрой высоту кика к тональности баса (метод Toolroom из research B, проверь Tuner).', set: [
+    oneshot: { label: 'Одиночный удар / FX (One-Shot)', icon: '💥', note: 'One-Shot: моно, без петли, Trigger — играет до конца. Подстрой высоту кика к тональности баса (метод Toolroom, проверь Tuner).', set: [
       { c: 'mode', v: 'One-Shot', w: 'Удар играется целиком.' },
       { c: 'warp', v: false, w: 'Transpose меняет высоту удара.' },
       { c: 'transpose', v: 1, w: 'Сдвиг на 1–2 полутона, чтобы попасть в тональность.' },
@@ -105,30 +105,30 @@ registerDevice({
       { c: 'sustain', v: 0, w: 'Полный уровень.' },
       { c: 'release', v: 450, w: 'Естественное затухание после отпускания.' },
     ] },
-    reverse: { label: 'Реверс-«засасывание» перед дропом', icon: '⏪', note: 'Research A (8.4): забаунсь хвост реверба, положи в Simpler, контекстное меню → Reverse. Нота ставится так, чтобы реверс закончился ровно на дропе.', set: [
+    reverse: { label: 'Реверс-«засасывание» перед дропом', icon: '⏪', note: 'Забаунсь хвост реверба, положи в Simpler, контекстное меню → Reverse. Нота ставится так, чтобы реверс закончился ровно на дропе.', set: [
       { c: 'mode', v: 'Classic', w: 'Играем как ноту.' },
       { c: 'warp', v: true, w: 'Длина подгоняется под такт (Warp as…).' },
       { c: 'loop', v: false, w: 'Один проход.' },
-      { c: 'transpose', v: -12, w: 'Октава вниз — ещё «засасывающе» (вариант даунлифтера из research A).' },
+      { c: 'transpose', v: -12, w: 'Октава вниз — ещё «засасывающе» (вариант даунлифтера).' },
       { c: 'attack', v: 0.1, w: 'Реверс сам нарастает.' },
       { c: 'release', v: 30, w: 'Резкий обрыв на дропе.' },
     ] },
   },
   styles: {
-    house: { note: 'Вокал-стэбы и хуки (Mau P, John Summit — research A).', set: [{ c: 'release', v: 200, w: 'House: чуть длиннее хвост.', only: ['vstab', 'chops'] }] },
+    house: { note: 'Вокал-стэбы и хуки.', set: [{ c: 'release', v: 200, w: 'House: чуть длиннее хвост.', only: ['vstab', 'chops'] }] },
     techhouse: { note: 'Короткие сухие вокальные хуки.', set: [{ c: 'release', v: 40, w: 'Tech house: суше.', only: ['chops', 'vstab'] }, { c: 'decay', v: 200, w: 'Короче стэб.', only: ['vstab'] }] },
     techno: { note: 'Тёмные удары и ресэмплинг вниз.', set: [{ c: 'transpose', v: -5, w: 'Techno: ниже и мрачнее.', only: ['oneshot', 'texture'] }] },
     melodic: { note: 'Голосовые текстуры в брейках.', set: [{ c: 'release', v: 3000, w: 'Melodic: длинные хвосты.', only: ['texture', 'vstab'] }, { c: 'freq', v: 300, w: 'High-pass чуть выше — место для пэдов.', only: ['chops'] }] },
-    afro: { note: 'Хоровые «call & response», разведённые по панораме (research B).', set: [{ c: 'playback', v: 'Poly', w: 'Afro: слоги перекрываются — хоровой эффект.', only: ['chops'] }] },
+    afro: { note: 'Хоровые «call & response», разведённые по панораме.', set: [{ c: 'playback', v: 'Poly', w: 'Afro: слоги перекрываются — хоровой эффект.', only: ['chops'] }] },
     organic: { note: 'Тёплые живые сэмплы.', set: [{ c: 'filtertype', v: 'Low-pass', w: 'Organic: мягкий верх.', only: ['chops', 'melodic'] }, { c: 'freq', v: 6000, w: 'Тёплый срез.', only: ['chops', 'melodic'] }] },
-    garage: { note: 'Чопы транспонированы вверх, короткие, свинг через Groove Pool (research B).', set: [{ c: 'transpose', v: 5, w: 'Garage: чопы выше.', only: ['chops', 'vstab'] }, { c: 'release', v: 35, w: 'Коротко.', only: ['chops'] }] },
+    garage: { note: 'Чопы транспонированы вверх, короткие, свинг через Groove Pool.', set: [{ c: 'transpose', v: 5, w: 'Garage: чопы выше.', only: ['chops', 'vstab'] }, { c: 'release', v: 35, w: 'Коротко.', only: ['chops'] }] },
     downtempo: { note: 'Ресэмплинг вниз и медленные текстуры.', set: [{ c: 'transpose', v: -12, w: 'Downtempo: октава вниз.', only: ['melodic', 'chops'] }] },
     ambient: { note: 'Голос и полевые записи как пэды.', set: [{ c: 'attack', v: 1500, w: 'Ambient: очень медленное вплывание.', only: ['texture', 'melodic'] }, { c: 'release', v: 6000, w: 'Длинный хвост.', only: ['texture', 'melodic'] }] },
   },
   hacks: [
     { h: 'Нарезку — в Drum Rack', t: 'В режиме Slicing: правый клик → Slice to Drum Rack (каждый кусок на своём пэде) или Slice to New MIDI Track (ещё и клип, играющий куски по порядку).' },
     { h: 'Реверс и обрезка без вреда', t: 'Контекстное меню → Reverse, Crop, Normalize Volumes. Создаётся копия — оригинал не меняется (мануал).' },
-    { h: 'Ресэмплинг', t: 'Заморозь дорожку (Freeze → Flatten) и брось результат в Simpler: Reverse, Transpose −12, Warp — так рождаются авторские звуки (research A).' },
+    { h: 'Ресэмплинг', t: 'Заморозь дорожку (Freeze → Flatten) и брось результат в Simpler: Reverse, Transpose −12, Warp — так рождаются авторские звуки.' },
     { h: 'Стерео-хорус Spread', t: 'Spread удваивает голос слева и справа с расстройкой. Применяется в момент нажатия ноты — автоматизируй, чтобы широкими были только некоторые ноты.' },
     { h: 'Simpler → Sampler', t: 'Правый клик по заголовку → Simpler -> Sampler, когда нужны слои, зоны и больше модуляции. Warp и нарезка в Sampler не переносятся.' },
     { h: 'Зум волны', t: 'Cmd + прокрутка — увеличить волну и точно поставить Start, Loop и кусочки.' },
@@ -144,6 +144,6 @@ registerDevice({
     { name: 'Jarble Ambience', use: 'эмбиент-текстура', vals: [['Attack', '674 ms'], ['Release', '9.6 s'], ['Transpose', '+11 st'], ['Spread', '73 %']] },
     { name: 'Vinyl Siren', use: 'FX-сирена', vals: [['Transpose', '+48 st'], ['Release', '3.7 s'], ['Spread', '70 %'], ['Volume', '+3 dB']] },
   ],
-  chain: 'Вокальные чопы (research B): Simpler (Slicing) → EQ Eight (Low Cut 200–300 Hz) → Auto Filter → Compressor (6–10 dB GR) → Saturator → Beat Repeat (по вкусу) → Echo/Reverb на посыле.',
+  chain: 'Вокальные чопы: Simpler (Slicing) → EQ Eight (Low Cut 200–300 Hz) → Auto Filter → Compressor (6–10 dB GR) → Saturator → Beat Repeat (по вкусу) → Echo/Reverb на посыле.',
   src: [['Мануал Live 12: Simpler', 'https://www.ableton.com/en/live-manual/12/live-instrument-reference/#simpler'], ['MusicRadar: UK garage', 'https://musicradar.com/how-to/uk-garage-tutorial']],
 });
