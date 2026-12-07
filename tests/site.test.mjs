@@ -11,7 +11,10 @@ const MAX_LINES = 800;
 /* Меню сайта: подписи по порядку (одинаковые на всех страницах) */
 const MENU = ['Устройства', 'MIDI и ноты', 'MiniLab 3', 'Автоматизация', 'Туториалы'];
 /* Новое меню (этап E): сначала на тестовых страницах, после «ОК» — на живых */
-const MENU_NEW = ['Жанры', 'Ноты и тональность', 'Устройства', 'Уроки', 'MiniLab 3'];
+/* + «Курс (новый)» первым пунктом: новый вид курса выложен рядом со старым (решение Артёма 07.12.2026) */
+const MENU_NEW = ['Курс (новый)', 'Жанры', 'Ноты и тональность', 'Устройства', 'Уроки', 'MiniLab 3'];
+/* меню курса (вариант Б, решение Артёма 06.12.2026): пока только на тестовых страницах, после «ОК» — и на живых */
+const MENU_COURSE = ['Трек', 'Ноты', 'Звук и сведение', 'Плагины', 'MiniLab 3 и автоматизация'];
 
 function walk(dir, exts, out = []) {
   for (const name of readdirSync(join(ROOT, dir))) {
@@ -46,22 +49,69 @@ test('все подключённые скрипты и стили сущест�
   assert.deepEqual(missing, []);
 });
 
+/* Страницы нового дизайна (одобрен Артёмом 06.12.2026, пока макет в _staging) рисуют шапку скриптом _staging/design/ui.js:
+   меню проверяем по его списку глав D.CHAPTERS, остальные страницы — по HTML. */
+const DESIGN_UI = '_staging/design/ui.js', KURS_UI = 'js/kurs/ui.js';
+const isDesign = p => read(p).includes(`src="${DESIGN_UI}"`) || read(p).includes(`src="${KURS_UI}"`);
+const staticPages = pages.filter(p => !isDesign(p));
+const designPages = pages.filter(isDesign);
+
 test('меню одинаковое на всех страницах', () => {
-  for (const p of pages) {
+  for (const p of staticPages) {
     const menu = menuOf(read(p));
     assert.ok(menu, `${p}: нет меню`);
-    assert.deepEqual(menu.map(a => a.label), MENU_NEW, p);
+    assert.deepEqual(menu.map(a => a.label), p.startsWith('test_') ? MENU_COURSE : MENU_NEW, p);
+  }
+});
+
+test('с любой тестовой страницы можно вернуться в курс: логотип и «Трек» ведут на главу 1', () => {
+  for (const p of staticPages.filter(f => f.startsWith('test_'))) {
+    const html = read(p);
+    assert.match(html, /<a class="logo" href="test_track\.html"/, `${p}: логотип`);
+    assert.equal(menuOf(html)[0].href, 'test_track.html', `${p}: «Трек»`);
   }
 });
 
 test('тестовые страницы ведут только на тестовые, живые — только на живые', () => {
-  for (const p of pages) {
+  for (const p of staticPages) {
     const isTest = p.startsWith('test_');
     for (const { href } of menuOf(read(p))) {
       if (href === '#') continue;
       assert.equal(href.startsWith('test_'), isTest, `${p} → ${href}`);
     }
   }
+});
+
+(designPages.some(f => f.startsWith('test_')) ? test : test.skip)('новый дизайн: в шапке 5 глав курса, логотип и все главы ведут на тестовые страницы', () => {
+  const ui = read(DESIGN_UI);
+  const ch = [...ui.matchAll(/\{ id: '(\w+)', n: (\d), title: '([^']+)', href: '([^']+)' \}/g)].map(m => ({ n: +m[2], title: m[3], href: m[4] }));
+  assert.deepEqual(ch.map(c => c.title), MENU_COURSE);
+  assert.deepEqual(ch.map(c => c.n), [1, 2, 3, 4, 5]);
+  for (const c of ch) assert.ok(c.href.startsWith('test_') && existsSync(join(ROOT, c.href.split('#')[0])), c.href);
+  const logo = /class="d-logo" href="([^"]+)"/.exec(ui);
+  assert.ok(logo && logo[1].startsWith('test_') && existsSync(join(ROOT, logo[1])), 'логотип');
+  /* шапку рисует вызов D.header(…) в самой странице или в одном из её скриптов _staging/design */
+  for (const p of designPages.filter(f => f.startsWith('test_'))) {
+    const html = read(p), own = [...html.matchAll(/src="(_staging\/design\/[^"]+\.js)"/g)].map(m => m[1]).filter(f => existsSync(join(ROOT, f)));
+    assert.ok(/D\.header\(/.test(html) || own.some(f => /D\.header\(/.test(read(f))), `${p}: шапка не рисуется`);
+  }
+});
+
+test('курс на сайте: в шапке 5 глав, логотип и главы ведут на страницы курса, у каждой страницы курса есть шапка', () => {
+  const ui = read(KURS_UI);
+  const ch = [...ui.matchAll(/\{ id: '(\w+)', n: (\d), title: '([^']+)', href: '([^']+)' \}/g)].map(m => ({ title: m[3], href: m[4] }));
+  assert.deepEqual(ch.map(c => c.title), MENU_COURSE);
+  for (const c of ch) assert.ok(c.href.startsWith('kurs') && existsSync(join(ROOT, c.href.split('#')[0])), c.href);
+  const logo = /class="d-logo" href="([^"]+)"/.exec(ui);
+  assert.ok(logo && logo[1] === 'kurs.html' && existsSync(join(ROOT, logo[1])), 'логотип');
+  const kurs = pages.filter(f => f.startsWith('kurs'));
+  assert.equal(kurs.length, 13);
+  for (const p of kurs) {
+    const html = read(p), own = [...html.matchAll(/src="(js\/kurs\/[^"]+\.js)"/g)].map(m => m[1]);
+    assert.ok(own.some(f => /D\.header\(/.test(read(f))) || /D\.header\(/.test(html), `${p}: шапка не рисуется`);
+    assert.doesNotMatch(html, /_staging|test_/, `${p}: рабочие адреса`);
+  }
+  for (const f of walk('js/kurs', ['.js']).concat(walk('js/lab', ['.js']))) assert.doesNotMatch(read(f), /_staging|test_/, `${f}: рабочие адреса`);
 });
 
 /* Имена артистов, лейблов и школ из исходников не выводим на сайт (кроме адресов ссылок-источников). */
