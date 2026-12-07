@@ -1,0 +1,73 @@
+/* Полная инструкция устройства (js/device-guide.js). Цвета и шрифты из styles.css. .mg-new и .mg-fixes видны только на тестовой странице. */
+.mg{margin-top:28px;position:relative}
+.mg-new{display:inline-block;margin-bottom:6px;padding:6px 12px;border-radius:999px;background:#ffc93c;color:#14110a;font-weight:800;font-size:12px}
+.mg .sec-h{margin-top:8px}
+.mg-toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.mg-toc button{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:13px;font-weight:600;min-height:40px}
+.mg-toc button:hover,.mg-toc button:focus-visible{border-color:var(--pc);color:var(--pc)}
+.mg-block{margin-top:30px;scroll-margin-top:80px}
+.mg-block h3{font-size:19px;margin-bottom:12px}
+.mg-lead{font-size:15px;max-width:860px;margin-bottom:14px}
+.mg-note{color:var(--mut);font-size:13px;margin-top:10px;max-width:860px}
+
+.mg-flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.mg-node{flex:1 1 130px;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.mg-node b{display:block;font-size:14px;color:var(--pc)}
+.mg-node small{color:var(--mut);font-size:12px}
+.mg-arr{align-self:center;color:var(--dim);font-size:18px}
+
+.mg-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mg-type{padding:14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.mg-type small{display:block;color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.mg-type b{display:block;font-size:15px;margin-bottom:4px}
+.mg-type p{font-size:13px;color:var(--mut)}
+
+.mg-ctls{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.mg-c{padding:16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:8px}
+.mg-c header{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.mg-c header b{font-family:'Unbounded','Manrope',sans-serif;font-size:15px}
+.mg-c header span{font-size:12px;color:var(--pc);white-space:nowrap}
+.mg-c p{font-size:13px}
+.mg-where{color:var(--dim)}
+.mg-turn{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03)}
+.mg-turn b{display:block;font-size:12px;color:var(--mut);margin-bottom:4px}
+.mg-turn p{display:flex;gap:8px}
+.mg-turn p span{color:var(--pc);flex:none}
+.mg-turn p+p{margin-top:6px}
+.mg-link{color:var(--mut)}
+.mg-cerr{padding:8px 10px;border-radius:10px;background:rgba(255,77,77,.1);color:#ffb3b3}
+
+.mg-ms{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.mg-m{padding:16px;border-radius:16px;border:1px solid rgba(255,77,77,.28);background:rgba(255,77,77,.05);display:flex;flex-direction:column;gap:6px}
+.mg-m p{font-size:13px}
+.mg-dont{color:#ffb3b3;font-size:14px!important}
+.mg-fix{color:#9be7b0}
+
+.mg-steps{list-style:none;counter-reset:s;display:grid;gap:8px;max-width:960px}
+.mg-steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;column-gap:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.mg-steps li::before{content:counter(s);grid-row:span 2;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--pc);color:#14110a;font-weight:800;font-size:14px}
+.mg-steps b{font-size:14px;font-weight:600}
+.mg-steps span{font-size:13px;color:var(--mut)}
+
+.mg-ch{padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03);margin-bottom:10px}
+.mg-chw{display:block;font-family:'Unbounded','Manrope',sans-serif;font-size:14px;margin-bottom:8px}
+.mg-chl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+.mg-chl span{padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.06);font-size:13px}
+.mg-chl i{font-style:normal;color:var(--dim)}
+.mg-ch p{font-size:13px}
+.mg-swap{color:#ffb3b3;margin-top:4px}
+.mg-pro{font-size:13px;color:var(--mut);max-width:960px}
+
+.mg-fixes{padding:18px;border-radius:18px;border:2px solid #ff2d2d;background:rgba(255,45,45,.06)}
+.mg-fx{display:grid;gap:10px}
+.mg-f{padding:12px 14px;border-radius:12px;background:rgba(0,0,0,.25)}
+.mg-f p{font-size:13px}
+.mg-f p+p{margin-top:4px}
+.mg-why{color:var(--mut)}
+
+@media (max-width:640px){
+  .mg-types{grid-template-columns:1fr}
+  .mg-ctls,.mg-ms{grid-template-columns:1fr}
+  .mg-arr{transform:rotate(90deg);flex-basis:100%;text-align:center}
+  .mg-node{flex-basis:100%}
+}
